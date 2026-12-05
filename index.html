@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -7,20 +6,29 @@
 <title>THE INTERCONTINENTAL ADVENTURE</title>
 
 <style>
+:root {
+    --fondo: #080808;
+    --panel: #111111;
+    --panel2: #191919;
+    --rojo: #71343a;
+    --rojo-claro: #a34b52;
+    --texto: #eeeeee;
+    --gris: #999999;
+    --borde: #303030;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
     scroll-behavior: smooth;
 }
 
 body {
-    background: #080809;
-    color: #ded6d2;
-    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
 }
 
 a {
@@ -29,334 +37,449 @@ a {
 }
 
 header {
-    min-height: 90vh;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(5,5,5,0.96);
+    border-bottom: 1px solid var(--borde);
+    backdrop-filter: blur(10px);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: auto;
+    padding: 15px 20px;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 30px 20px;
-    background: radial-gradient(ellipse at center, #49282c, #080809 75%);
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    width: 85%;
-    max-width: 360px;
-    margin-bottom: 30px;
-}
-
-header h1 {
-    font-size: clamp(28px, 6vw, 55px);
-    letter-spacing: 5px;
-    max-width: 900px;
-}
-
-header p {
-    color: #b28b88;
-    letter-spacing: 4px;
-    margin-top: 18px;
-    font-size: 12px;
-}
-
-.boton {
-    display: inline-block;
-    padding: 14px 25px;
-    margin-top: 25px;
-    background: #241719;
-    border: 1px solid #80545a;
-    color: #e0c9c6;
-    letter-spacing: 2px;
-    cursor: pointer;
-}
-
-.boton:hover {
-    background: #503035;
-}
-
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 20px;
-    padding: 18px 10px;
-    background: #100d0e;
-    border-bottom: 1px solid #493034;
+    align-items: center;
+    gap: 12px;
 }
 
-nav a {
-    color: #bba9a5;
-    font-size: 11px;
-    letter-spacing: 2px;
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
 }
 
-nav a:hover {
-    color: #d99a9a;
-}
-
-section {
-    max-width: 1050px;
-    margin: 75px auto;
-    padding: 25px;
-    scroll-margin-top: 80px;
-}
-
-.etiqueta {
-    color: #a45e62;
-    font-size: 11px;
-    letter-spacing: 4px;
-}
-
-h2 {
-    color: #c19a97;
-    font-size: 27px;
-    letter-spacing: 4px;
-    margin: 14px 0 25px;
-}
-
-h3 {
-    color: #d0b7b2;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-p {
-    color: #bdb2ad;
-    line-height: 1.8;
-    margin-bottom: 12px;
-}
-
-.tarjeta {
-    padding: 25px;
-    margin-top: 20px;
-    background: #151112;
-    border: 1px solid #493236;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 18px;
-}
-
-.card {
-    min-height: 190px;
-    padding: 24px;
-    background: #151112;
-    border: 1px solid #493236;
-}
-
-.estado {
-    display: block;
-    margin-top: 18px;
-    color: #a45e62;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-/* CONTADOR */
-
-#lanzamiento {
-    max-width: 100%;
-    margin: 90px 0;
-    padding: 75px 20px;
-    text-align: center;
-    background: radial-gradient(ellipse at center, #542c31, #080809 75%);
-    border-top: 1px solid #56363b;
-    border-bottom: 1px solid #56363b;
-}
-
-#lanzamiento h2 {
-    font-size: clamp(25px, 5vw, 38px);
-    letter-spacing: 5px;
-}
-
-.texto-contador {
-    color: #b99b98;
-    font-size: 12px;
-    letter-spacing: 4px;
-    margin: 20px 0 35px;
-}
-
-#contador {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin: 30px auto;
-}
-
-.tiempo {
-    width: 125px;
-    padding: 22px 12px;
-    background: rgba(18, 13, 14, .9);
-    border: 1px solid #765057;
-    box-shadow: 0 0 18px rgba(90, 42, 49, .15);
-}
-
-.numero {
-    display: block;
-    color: #d4aaa5;
-    font-size: 38px;
+.logo span {
+    font-size: 15px;
     font-weight: bold;
     letter-spacing: 2px;
 }
 
-.etiqueta-tiempo {
-    display: block;
-    margin-top: 10px;
-    color: #a99490;
-    font-size: 10px;
-    letter-spacing: 3px;
+nav {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.fecha-lanzamiento {
-    color: #c19a97;
-    font-size: 15px;
-    letter-spacing: 5px;
-    margin-top: 35px;
-}
-
-.mensaje-final {
-    color: #a45e62;
+nav a {
     font-size: 12px;
+    color: #bbbbbb;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--rojo-claro);
+}
+
+section {
+    padding: 90px 20px;
+    scroll-margin-top: 85px;
+}
+
+.contenedor {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.etiqueta {
+    color: var(--rojo-claro);
     letter-spacing: 4px;
-    margin-top: 30px;
-}
-
-/* TIENDA */
-
-.tienda-bloque {
-    padding: 55px 20px;
-    text-align: center;
-    background: radial-gradient(ellipse at center, #29191c, #100d0e 75%);
-    border: 1px solid #604047;
-}
-
-.tienda-bloque h3 {
-    font-size: 28px;
-    letter-spacing: 5px;
-}
-
-.sello {
-    color: #a45e62;
     font-size: 11px;
-    letter-spacing: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
 }
 
-/* DESARROLLADORES */
+h1, h2, h3 {
+    line-height: 1.2;
+}
 
-#login {
-    max-width: 450px;
-    margin: 30px auto;
+h2 {
+    font-size: 30px;
+    margin: 12px 0 25px;
+    letter-spacing: 2px;
+}
+
+p {
+    color: #bcbcbc;
+}
+
+.boton {
+    display: inline-block;
+    padding: 13px 22px;
+    background: var(--rojo);
+    color: white;
+    border: 1px solid var(--rojo-claro);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background: var(--rojo-claro);
+    transform: translateY(-2px);
+}
+
+.boton-secundario {
+    background: transparent;
+    border: 1px solid #555;
+}
+
+.inicio {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at center, #241416 0%, #100c0d 40%, #080808 75%);
+}
+
+.inicio-contenido {
+    max-width: 850px;
+    margin: auto;
+}
+
+.inicio h1 {
+    font-size: clamp(35px, 7vw, 72px);
+    letter-spacing: 5px;
+    margin: 20px 0;
+    text-shadow: 0 0 25px rgba(150,40,50,0.3);
+}
+
+.inicio p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 16px;
+}
+
+.linea {
+    width: 75px;
+    height: 3px;
+    background: var(--rojo-claro);
+    margin: 20px auto;
+}
+
+.fondo-alternativo {
+    background: #0d0d0d;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.tarjeta {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    border-color: var(--rojo);
+    transform: translateY(-4px);
+}
+
+.tarjeta h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+}
+
+.numero {
+    color: var(--rojo-claro);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.estado {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 6px 10px;
+    border: 1px solid #65353a;
+    color: #d18b91;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.tienda {
+    text-align: center;
+    background:
+        linear-gradient(120deg, #160d0e, #090909 65%);
+}
+
+.tienda-caja {
+    max-width: 650px;
+    margin: auto;
+    padding: 45px 25px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid #48282c;
+}
+
+.tienda-caja h3 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.tienda-caja .estado {
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.noticia {
+    border-left: 3px solid var(--rojo);
+    padding: 15px 20px;
+    background: var(--panel);
+    margin-bottom: 15px;
+}
+
+.noticia small {
+    color: var(--rojo-claro);
+    letter-spacing: 2px;
+}
+
+.noticia h3 {
+    margin: 8px 0;
+}
+
+.multimedia-caja {
+    background: #111;
+    border: 1px dashed #555;
+    padding: 50px 20px;
     text-align: center;
 }
 
-.campo-clave {
+.contador {
+    text-align: center;
+    background: #090909;
+}
+
+.contador-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 700px;
+    margin: 35px auto;
+}
+
+.contador-unidad {
+    background: #151515;
+    border: 1px solid #3a292b;
+    padding: 22px 8px;
+}
+
+.contador-unidad strong {
+    display: block;
+    font-size: clamp(25px, 5vw, 45px);
+    color: #e0dada;
+}
+
+.contador-unidad span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--rojo-claro);
+}
+
+#mensaje-contador {
+    color: #c28b8f;
+    font-size: 13px;
+}
+
+.contacto {
+    text-align: center;
+}
+
+.contacto p {
+    margin-bottom: 20px;
+}
+
+footer {
+    padding: 30px 20px;
+    text-align: center;
+    background: #050505;
+    border-top: 1px solid var(--borde);
+}
+
+footer p {
+    font-size: 11px;
+    color: #777;
+}
+
+.acceso {
+    background: #0b0b0b;
+}
+
+.login-caja {
+    max-width: 480px;
+    margin: auto;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--borde);
+}
+
+.login-caja h3 {
+    margin-bottom: 10px;
+}
+
+.login-caja input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    background: #080808;
+    border: 1px solid #444;
+    color: white;
+    outline: none;
+}
+
+.login-caja input:focus {
+    border-color: var(--rojo-claro);
+}
+
+.password-contenedor {
     display: flex;
     gap: 8px;
-    margin-top: 15px;
 }
 
-.campo-clave input {
+.password-contenedor input {
     flex: 1;
     min-width: 0;
-    padding: 14px;
-    background: #100d0e;
-    border: 1px solid #604047;
-    color: white;
 }
 
-.ver-clave {
-    padding: 0 15px;
-    background: #302124;
-    border: 1px solid #604047;
-    color: #d1a2a0;
+.password-contenedor button {
+    padding: 0 12px;
+    margin: 12px 0;
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
     cursor: pointer;
 }
 
-#mensaje-error {
-    color: #c87878;
-    margin-top: 15px;
+#error-login {
+    color: #e07878;
+    margin-top: 12px;
+    font-size: 13px;
 }
 
 #panel {
     display: none;
 }
 
+.panel-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
 .categoria {
-    margin-top: 25px;
-    padding: 20px;
-    background: #151112;
-    border: 1px solid #493236;
+    background: #121212;
+    border: 1px solid #333;
+    padding: 22px;
+    margin-bottom: 20px;
 }
 
 .categoria h3 {
-    color: #bd9692;
+    color: #d4b5b7;
+    margin-bottom: 12px;
 }
 
-.tarea {
-    display: block;
-    margin: 14px 0;
-    color: #bdb2ad;
-    line-height: 1.5;
-}
-
-.tarea input {
-    accent-color: #98656a;
-    margin-right: 10px;
+.progreso-texto {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 8px;
 }
 
 .progreso-fondo {
     width: 100%;
-    height: 12px;
-    background: #302426;
-    margin: 15px 0;
+    height: 8px;
+    background: #292929;
+    margin-bottom: 18px;
+    overflow: hidden;
 }
 
 .progreso-barra {
-    height: 100%;
     width: 0%;
-    background: #98656a;
-    transition: width .3s;
+    height: 100%;
+    background: var(--rojo-claro);
+    transition: width 0.3s;
 }
 
-.progreso-texto {
-    color: #b99b98;
-    font-size: 12px;
+.tarea {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 1px solid #292929;
+    color: #c5c5c5;
+    font-size: 14px;
 }
 
-footer {
-    padding: 45px 20px;
-    text-align: center;
-    background: #100d0e;
-    border-top: 1px solid #392629;
+.tarea input {
+    accent-color: var(--rojo-claro);
+    margin-top: 4px;
+    width: 16px;
+    height: 16px;
 }
 
-footer p {
-    color: #857472;
-    font-size: 11px;
-    letter-spacing: 2px;
+#progreso-general {
+    margin-bottom: 30px;
+    padding: 22px;
+    background: #171717;
+    border: 1px solid #493033;
 }
 
-@media (max-width: 600px) {
-    nav {
-        gap: 13px;
+#progreso-general strong {
+    color: #e4b4b8;
+}
+
+@media(max-width: 650px) {
+    .header-content {
+        justify-content: center;
     }
 
-    nav a {
-        font-size: 9px;
+    nav {
+        justify-content: center;
+    }
+
+    .inicio {
+        min-height: 550px;
+    }
+
+    .contador-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     section {
-        margin: 45px auto;
-        padding: 18px;
-    }
-
-    .tiempo {
-        width: 115px;
+        padding: 65px 16px;
     }
 }
 </style>
@@ -364,494 +487,489 @@ footer p {
 
 <body>
 
-<header id="inicio">
-    <span class="etiqueta">OFFICIAL WEBSITE</span>
+<header>
+    <div class="header-content">
 
-    <img class="logo" src="1000009523.png"
-         alt="The Intercontinental Adventure">
+        <div class="logo">
+            <img src="1000009523.png" alt="Logo">
+            <span>THE INTERCONTINENTAL ADVENTURE</span>
+        </div>
 
-    <h1>THE INTERCONTINENTAL ADVENTURE</h1>
-    <p>A NEW ADVENTURE IS COMING</p>
+        <nav>
+            <a href="#inicio">INICIO</a>
+            <a href="#juegos">JUEGOS</a>
+            <a href="#tienda">TIENDA</a>
+            <a href="#noticias">NOTICIAS</a>
+            <a href="#multimedia">MULTIMEDIA</a>
+            <a href="#nosotros">NOSOTROS</a>
+            <a href="#contador">LANZAMIENTO</a>
+            <a href="#contacto">CONTACTO</a>
+            <a href="#acceso">DESARROLLADORES</a>
+        </nav>
 
-    <a href="#juegos" class="boton">EXPLORAR</a>
+    </div>
 </header>
 
-<nav>
-    <a href="#inicio">INICIO</a>
-    <a href="#juegos">JUEGOS</a>
-    <a href="#tienda">TIENDA</a>
-    <a href="#noticias">NOTICIAS</a>
-    <a href="#multimedia">MULTIMEDIA</a>
-    <a href="#nosotros">NOSOTROS</a>
-    <a href="#lanzamiento">LANZAMIENTO</a>
-    <a href="#contacto">CONTACTO</a>
-</nav>
+<!-- INICIO -->
+
+<section class="inicio" id="inicio">
+    <div class="inicio-contenido">
+
+        <div class="etiqueta">ESTUDIO INDEPENDIENTE</div>
+
+        <h1>THE INTERCONTINENTAL ADVENTURE</h1>
+
+        <div class="linea"></div>
+
+        <p>
+            Creamos experiencias, historias y mundos que buscan
+            dejar una marca en quienes se atreven a descubrirlos.
+        </p>
+
+        <a href="#juegos" class="boton">EXPLORAR PROYECTOS</a>
+
+    </div>
+</section>
+
+<!-- JUEGOS -->
 
 <section id="juegos">
-    <span class="etiqueta">OUR PROJECTS</span>
-    <h2>NUESTROS PROYECTOS</h2>
-    <p>Descubrí los proyectos que forman parte de nuestro universo.</p>
+    <div class="contenedor">
 
-    <div class="grid">
-        <div class="card">
-            <h3>THE DOOR OF MISTERY</h3>
-            <p>Una expedición. Un laboratorio abandonado. Una puerta que nunca debió abrirse.</p>
-            <span class="estado">EN DESARROLLO</span>
-        </div>
+        <div class="etiqueta">NUESTROS PROYECTOS</div>
+        <h2>JUEGOS Y PRODUCCIONES</h2>
 
-        <div class="card">
-            <h3>UMBRAL 0</h3>
-            <p>La Ciudad Sellada. Una historia cinematográfica ambientada en un pasado oscuro.</p>
-            <span class="estado">PROYECTO EN DESARROLLO</span>
-        </div>
+        <div class="grid">
 
-        <div class="card">
-            <h3>OTROS PROYECTOS</h3>
-            <p>Nuevas experiencias que se anunciarán próximamente.</p>
-            <span class="estado">MÁS INFORMACIÓN PRONTO</span>
+            <div class="tarjeta">
+                <div class="numero">PROYECTO 001</div>
+                <h3>THE DOOR OF MISTERY</h3>
+                <p>
+                    Una experiencia de terror ambientada en un
+                    laboratorio abandonado. Una exploración donde
+                    cada descubrimiento puede revelar algo inesperado.
+                </p>
+                <span class="estado">EN DESARROLLO</span>
+            </div>
+
+            <div class="tarjeta">
+                <div class="numero">PROYECTO 002</div>
+                <h3>UMBRAL 0</h3>
+                <p>
+                    La Ciudad Sellada. Una producción cinematográfica
+                    que nos lleva a descubrir los secretos de un
+                    lugar marcado por su pasado.
+                </p>
+                <span class="estado">EN DESARROLLO</span>
+            </div>
+
+            <div class="tarjeta">
+                <div class="numero">PROYECTO 003</div>
+                <h3>PRÓXIMOS PROYECTOS</h3>
+                <p>
+                    Nuevas ideas, experiencias y producciones
+                    forman parte del futuro del estudio.
+                </p>
+                <span class="estado">MÁS ADELANTE</span>
+            </div>
+
         </div>
     </div>
 </section>
 
-<section id="tienda">
-    <span class="etiqueta">OFFICIAL STORE</span>
-    <h2>TIENDA OFICIAL</h2>
+<!-- TIENDA -->
 
-    <div class="tienda-bloque">
-        <span class="sello">ACCESO TEMPORALMENTE CERRADO</span>
-        <h3>THE STORE</h3>
-        <p>Estamos preparando algo para el futuro. La tienda oficial todavía no está disponible.</p>
-        <p class="fecha-lanzamiento">COMING SOON</p>
-        <button class="boton" disabled>TIENDA NO DISPONIBLE</button>
+<section class="tienda" id="tienda">
+    <div class="contenedor">
+
+        <div class="etiqueta">MERCHANDISING OFICIAL</div>
+        <h2>TIENDA</h2>
+
+        <div class="tienda-caja">
+            <h3>TIENDA NO DISPONIBLE</h3>
+
+            <p>
+                Estamos preparando este espacio para futuras
+                novedades y productos oficiales.
+            </p>
+
+            <span class="estado">COMING SOON</span>
+        </div>
+
     </div>
 </section>
 
-<section id="noticias">
-    <span class="etiqueta">LATEST UPDATES</span>
-    <h2>NOTICIAS</h2>
+<!-- NOTICIAS -->
 
-    <div class="tarjeta">
-        <span class="sello">DESARROLLO</span>
-        <h3>EL UNIVERSO SIGUE CRECIENDO</h3>
-        <p>Los proyectos continúan en desarrollo. Estamos trabajando en nuevas características y mejoras.</p>
-    </div>
+<section class="fondo-alternativo" id="noticias">
+    <div class="contenedor">
 
-    <div class="tarjeta">
-        <span class="sello">SITIO OFICIAL</span>
-        <h3>NUEVA PÁGINA OFICIAL</h3>
-        <p>Este será el lugar donde encontrarás novedades, información y anuncios de nuestros proyectos.</p>
+        <div class="etiqueta">ÚLTIMAS NOVEDADES</div>
+        <h2>NOTICIAS Y AVANCES</h2>
+
+        <div class="noticia">
+            <small>ACTUALIZACIONES</small>
+            <h3>El estudio continúa trabajando</h3>
+            <p>
+                Seguimos desarrollando nuestros proyectos
+                y preparando nuevas experiencias.
+            </p>
+        </div>
+
+        <div class="noticia">
+            <small>PRÓXIMAMENTE</small>
+            <h3>Nuevas novedades en camino</h3>
+            <p>
+                Próximamente compartiremos más información
+                sobre el desarrollo y los próximos lanzamientos.
+            </p>
+        </div>
+
     </div>
 </section>
+
+<!-- MULTIMEDIA -->
 
 <section id="multimedia">
-    <span class="etiqueta">MEDIA ARCHIVE</span>
-    <h2>MULTIMEDIA</h2>
+    <div class="contenedor">
 
-    <div class="grid">
-        <div class="card">
-            <h3>TRÁILERS</h3>
-            <p>Avances y teasers de nuestros proyectos.</p>
-            <span class="estado">PRÓXIMAMENTE</span>
+        <div class="etiqueta">MATERIAL OFICIAL</div>
+        <h2>MULTIMEDIA</h2>
+
+        <div class="multimedia-caja">
+            <h3>GALERÍA EN PREPARACIÓN</h3>
+            <p>
+                En este espacio se publicarán futuros avances,
+                tráileres, imágenes y material de nuestros proyectos.
+            </p>
         </div>
 
-        <div class="card">
-            <h3>CAPTURAS</h3>
-            <p>Imágenes y escenas de nuestros proyectos.</p>
-            <span class="estado">PRÓXIMAMENTE</span>
-        </div>
-
-        <div class="card">
-            <h3>DETRÁS DE ESCENA</h3>
-            <p>Parte del proceso de desarrollo.</p>
-            <span class="estado">PRÓXIMAMENTE</span>
-        </div>
     </div>
 </section>
 
-<section id="nosotros">
-    <span class="etiqueta">ABOUT THE STUDIO</span>
-    <h2>SOBRE NOSOTROS</h2>
+<!-- NOSOTROS -->
 
-    <div class="tarjeta">
-        <h3>THE INTERCONTINENTAL ADVENTURE</h3>
-        <p>Somos un proyecto independiente dedicado a crear videojuegos, historias y experiencias originales.</p>
-        <p>Nuestro objetivo es construir un universo propio a través de diferentes proyectos, cada uno con su identidad y su historia.</p>
-        <span class="sello">INDEPENDENT DEVELOPMENT</span>
+<section class="fondo-alternativo" id="nosotros">
+    <div class="contenedor">
+
+        <div class="etiqueta">QUIÉNES SOMOS</div>
+        <h2>SOBRE EL ESTUDIO</h2>
+
+        <p>
+            THE INTERCONTINENTAL ADVENTURE es un proyecto
+            independiente dedicado a la creación de videojuegos,
+            historias y producciones originales.
+        </p>
+
+        <br>
+
+        <p>
+            Nuestro objetivo es construir mundos propios,
+            desarrollar ideas y compartir experiencias
+            que puedan conectar con el público.
+        </p>
+
     </div>
 </section>
 
 <!-- CONTADOR -->
 
-<section id="lanzamiento">
-    <span class="etiqueta">THE COUNTDOWN HAS BEGUN</span>
-    <h2>PRÓXIMO LANZAMIENTO</h2>
+<section class="contador" id="contador">
+    <div class="contenedor">
 
-    <p class="texto-contador">EL TIEMPO SIGUE AVANZANDO...</p>
+        <div class="etiqueta">EL TIEMPO SIGUE AVANZANDO</div>
+        <h2>PRÓXIMO LANZAMIENTO</h2>
 
-    <div id="contador">
-        <div class="tiempo">
-            <span class="numero" id="dias">000</span>
-            <span class="etiqueta-tiempo">DÍAS</span>
+        <p>20 DE NOVIEMBRE DE 2027</p>
+
+        <div class="contador-grid">
+
+            <div class="contador-unidad">
+                <strong id="dias">000</strong>
+                <span>DÍAS</span>
+            </div>
+
+            <div class="contador-unidad">
+                <strong id="horas">00</strong>
+                <span>HORAS</span>
+            </div>
+
+            <div class="contador-unidad">
+                <strong id="minutos">00</strong>
+                <span>MINUTOS</span>
+            </div>
+
+            <div class="contador-unidad">
+                <strong id="segundos">00</strong>
+                <span>SEGUNDOS</span>
+            </div>
+
         </div>
 
-        <div class="tiempo">
-            <span class="numero" id="horas">00</span>
-            <span class="etiqueta-tiempo">HORAS</span>
-        </div>
+        <p id="mensaje-contador">
+            EL PRÓXIMO CAPÍTULO ESTÁ POR COMENZAR.
+        </p>
 
-        <div class="tiempo">
-            <span class="numero" id="minutos">00</span>
-            <span class="etiqueta-tiempo">MINUTOS</span>
-        </div>
-
-        <div class="tiempo">
-            <span class="numero" id="segundos">00</span>
-            <span class="etiqueta-tiempo">SEGUNDOS</span>
-        </div>
-    </div>
-
-    <p class="fecha-lanzamiento">20 · 11 · 2027</p>
-    <p class="mensaje-final">THE ADVENTURE IS WAITING</p>
-</section>
-
-<section id="contacto">
-    <span class="etiqueta">GET IN TOUCH</span>
-    <h2>CONTACTO</h2>
-
-    <div class="tarjeta">
-        <p>Próximamente compartiremos nuestros canales oficiales de contacto.</p>
-        <span class="sello">CONTACT INFORMATION COMING SOON</span>
     </div>
 </section>
 
-<!-- ACCESO DE DESARROLLADORES -->
+<!-- CONTACTO -->
 
-<section id="desarrolladores">
-    <span class="etiqueta">RESTRICTED AREA</span>
-    <h2>DEVELOPER ACCESS</h2>
+<section class="contacto" id="contacto">
+    <div class="contenedor">
 
-    <div id="login" class="tarjeta">
-        <p class="sello">ACCESO EXCLUSIVO PARA DESARROLLADORES</p>
+        <div class="etiqueta">CONECTÁ CON NOSOTROS</div>
+        <h2>CONTACTO</h2>
 
-        <div class="campo-clave">
-            <input type="password" id="contrasena"
-                   placeholder="Contraseña">
+        <p>
+            Para consultas, novedades o información sobre
+            nuestros proyectos, próximamente habilitaremos
+            nuestros canales oficiales.
+        </p>
 
-            <button type="button" class="ver-clave"
-                    onclick="mostrarContrasena()">VER</button>
-        </div>
+        <span class="estado">MÁS INFORMACIÓN PRÓXIMAMENTE</span>
 
-        <button type="button" class="boton"
-                onclick="iniciarSesion()">ENTRAR</button>
-
-        <p id="mensaje-error"></p>
     </div>
+</section>
 
-    <div id="panel" class="tarjeta">
-        <h2>DEVELOPER PANEL</h2>
-        <p>PROGRESO GENERAL DEL PROYECTO</p>
+<!-- ACCESO DESARROLLADORES -->
 
-        <div class="progreso-fondo">
-            <div class="progreso-barra" id="progreso-general"></div>
+<section class="acceso" id="acceso">
+    <div class="contenedor">
+
+        <div class="etiqueta">ACCESO RESTRINGIDO</div>
+        <h2>ÁREA DE DESARROLLADORES</h2>
+
+        <!-- LOGIN -->
+
+        <div class="login-caja" id="login">
+
+            <h3>INICIAR SESIÓN</h3>
+
+            <p>
+                Ingresá la contraseña para acceder
+                al panel interno de desarrollo.
+            </p>
+
+            <div class="password-contenedor">
+
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Contraseña"
+                    autocomplete="current-password"
+                >
+
+                <button
+                    type="button"
+                    id="ver-clave"
+                    onclick="mostrarContrasena()"
+                >
+                    VER
+                </button>
+
+            </div>
+
+            <button
+                type="button"
+                class="boton"
+                onclick="iniciarSesion()"
+            >
+                ENTRAR
+            </button>
+
+            <p id="error-login"></p>
+
         </div>
 
-        <p class="progreso-texto" id="texto-general">0% completado</p>
+        <!-- PANEL INTERNO -->
 
-        <div id="lista-tareas"></div>
+        <div id="panel">
 
-        <button class="boton" onclick="cerrarSesion()">
-            CERRAR SESIÓN
-        </button>
+            <div class="panel-superior">
+
+                <div>
+                    <h3>PANEL DE DESARROLLO</h3>
+                    <p>Seguimiento interno de los proyectos.</p>
+                </div>
+
+                <button
+                    class="boton boton-secundario"
+                    onclick="cerrarSesion()"
+                >
+                    CERRAR SESIÓN
+                </button>
+
+            </div>
+
+            <div id="progreso-general">
+
+                <strong>PROGRESO GENERAL</strong>
+
+                <div class="progreso-texto">
+                    <span>Tareas completadas</span>
+                    <span id="porcentaje-general">0%</span>
+                </div>
+
+                <div class="progreso-fondo">
+                    <div
+                        class="progreso-barra"
+                        id="barra-general"
+                    ></div>
+                </div>
+
+                <p id="tareas-generales">0 de 0 tareas completadas</p>
+
+            </div>
+
+            <div id="lista-categorias"></div>
+
+        </div>
+
     </div>
 </section>
 
 <footer>
     <p>THE INTERCONTINENTAL ADVENTURE</p>
-    <p>INDEPENDENT DEVELOPMENT</p>
-    <p>© 2026 — ALL RIGHTS RESERVED</p>
-    <a href="#desarrolladores">DEVELOPER ACCESS</a>
+    <p>© 2026 - TODOS LOS DERECHOS RESERVADOS</p>
 </footer>
 
 <script>
 
-/* CONTADOR */
+/* =====================================
+   CONFIGURACIÓN DE CONTRASEÑA
+===================================== */
 
-const fechaLanzamiento =
-    new Date("2027-11-20T00:00:00-03:00").getTime();
-
-function actualizarContador() {
-    const diferencia = fechaLanzamiento - Date.now();
-
-    if (diferencia <= 0) {
-        document.getElementById("contador").innerHTML =
-            "<p>THE ADVENTURE BEGINS</p>";
-        return;
-    }
-
-    const dias = Math.floor(diferencia / 86400000);
-    const horas = Math.floor((diferencia / 3600000) % 24);
-    const minutos = Math.floor((diferencia / 60000) % 60);
-    const segundos = Math.floor((diferencia / 1000) % 60);
-
-    document.getElementById("dias").textContent =
-        String(dias).padStart(3, "0");
-
-    document.getElementById("horas").textContent =
-        String(horas).padStart(2, "0");
-
-    document.getElementById("minutos").textContent =
-        String(minutos).padStart(2, "0");
-
-    document.getElementById("segundos").textContent =
-        String(segundos).padStart(2, "0");
-}
-
-actualizarContador();
-setInterval(actualizarContador, 1000);
+const CONTRASENA = "ADVENTURE2027";
 
 
-/* CONTRASEÑA */
-
-const CONTRASENA = "PONER_TU_CLAVE_ACTUAL";
+/* =====================================
+   MOSTRAR Y OCULTAR CONTRASEÑA
+===================================== */
 
 function mostrarContrasena() {
+
     const campo = document.getElementById("contrasena");
-    const boton = document.querySelector(".ver-clave");
+    const boton = document.getElementById("ver-clave");
 
     if (campo.type === "password") {
+
         campo.type = "text";
         boton.textContent = "OCULTAR";
+
     } else {
+
         campo.type = "password";
         boton.textContent = "VER";
+
     }
 }
 
 
-/* TAREAS */
+/* =====================================
+   INICIAR SESIÓN
+===================================== */
+
+function iniciarSesion() {
+
+    const campo = document.getElementById("contrasena");
+    const error = document.getElementById("error-login");
+
+    if (campo.value === CONTRASENA) {
+
+        document.getElementById("login").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+
+        error.textContent = "";
+
+        sessionStorage.setItem("tia_sesion", "activa");
+
+        cargarTareas();
+
+    } else {
+
+        error.textContent = "CONTRASEÑA INCORRECTA.";
+
+        campo.value = "";
+        campo.focus();
+
+    }
+
+}
+
+
+/* =====================================
+   CERRAR SESIÓN
+===================================== */
+
+function cerrarSesion() {
+
+    sessionStorage.removeItem("tia_sesion");
+
+    document.getElementById("panel").style.display = "none";
+    document.getElementById("login").style.display = "block";
+
+    document.getElementById("contrasena").value = "";
+}
+
+
+/* =====================================
+   TAREAS DEL ESTUDIO
+===================================== */
 
 const categorias = [
+
     {
         nombre: "ARTE Y DISEÑO",
         tareas: [
-            "Terminar sprites de barra de vida",
-            "Terminar sprites de cordura",
-            "Crear animaciones del jugador",
-            "Crear animaciones de entidades",
-            "Diseñar carteles del laboratorio",
-            "Crear iconos de objetos",
-            "Diseñar objetos del inventario",
-            "Crear sprites de puertas",
-            "Diseñar efectos visuales",
-            "Revisar la coherencia visual"
+            "Terminar sprites de la barra de vida.",
+            "Terminar sprites de la barra de cordura.",
+            "Diseñar animaciones principales.",
+            "Terminar diseño del cartel de la tienda.",
+            "Crear iconos de objetos.",
+            "Diseñar iconos de inventario.",
+            "Revisar paletas de colores.",
+            "Diseñar elementos del HUD.",
+            "Crear sprites de objetos interactivos.",
+            "Preparar arte promocional.",
+            "Diseñar pantallas de carga.",
+            "Revisar consistencia visual."
         ]
     },
+
     {
         nombre: "PROGRAMACIÓN",
         tareas: [
-            "Terminar movimiento del explorador",
-            "Implementar sistema de vida",
-            "Implementar sistema de cordura",
-            "Terminar inventario",
-            "Terminar tienda del juego",
-            "Implementar sistema de guardado",
-            "Implementar interacciones",
-            "Crear sistema de escondites",
-            "Implementar vehículos",
-            "Revisar errores"
+            "Terminar sistema de movimiento del jugador.",
+            "Implementar sistema de vida.",
+            "Implementar sistema de cordura.",
+            "Terminar sistema de inventario.",
+            "Terminar sistema de tienda.",
+            "Implementar sistema de fragmentos.",
+            "Crear sistema de guardado.",
+            "Implementar sistema de pausa.",
+            "Revisar errores de scripts.",
+            "Implementar sistema de interacción.",
+            "Crear sistema de puertas.",
+            "Optimizar scripts principales."
         ]
     },
+
     {
         nombre: "MAPAS Y ESCENARIOS",
         tareas: [
-            "Terminar laboratorio principal",
-            "Crear pasillos",
-            "Diseñar habitaciones",
-            "Crear zona de experimentos",
-            "Diseñar bunker de Bartel",
-            "Crear zonas secretas",
-            "Agregar iluminación",
-            "Agregar objetos ambientales",
-            "Revisar colisiones",
-            "Conectar las áreas"
+            "Diseñar habitaciones principales.",
+            "Crear pasillos del laboratorio.",
+            "Diseñar zonas de exploración.",
+            "Crear habitaciones secretas.",
+            "Diseñar zonas destruidas.",
+            "Implementar puntos de aparición.",
+            "Agregar escondites.",
+            "Crear conexiones entre habitaciones.",
+            "Revisar colisiones.",
+            "Optimizar escenarios."
         ]
     },
+
     {
-        nombre: "PERSONAJES Y ENTIDADES",
-        tareas: [
-            "Terminar diseño del explorador",
-            "Terminar diseño de John Bartel",
-            "Crear entidades principales",
-            "Implementar comportamientos",
-            "Crear animaciones",
-            "Agregar sonidos",
-            "Revisar apariciones",
-            "Probar interacciones"
-        ]
-    },
-    {
-        nombre: "SONIDO Y MÚSICA",
-        tareas: [
-            "Crear ambiente del laboratorio",
-            "Agregar sonidos de pasos",
-            "Agregar sonidos de puertas",
-            "Crear sonidos de entidades",
-            "Agregar música de exploración",
-            "Crear efectos de tensión",
-            "Revisar volumen general"
-        ]
-    },
-    {
-        nombre: "HISTORIA Y NARRATIVA",
-        tareas: [
-            "Terminar introducción",
-            "Escribir documentos del laboratorio",
-            "Crear diálogos",
-            "Terminar historia de Bartel",
-            "Diseñar pistas y secretos",
-            "Crear mensajes ocultos",
-            "Revisar continuidad narrativa",
-            "Terminar final del juego"
-        ]
-    },
-    {
-        nombre: "INTERFAZ Y MENÚS",
-        tareas: [
-            "Terminar menú principal",
-            "Terminar menú de pausa",
-            "Revisar inventario",
-            "Terminar tienda",
-            "Crear ajustes",
-            "Revisar botones táctiles",
-            "Terminar pantalla de muerte",
-            "Revisar interfaz general"
-        ]
-    },
-    {
-        nombre: "VEHÍCULOS Y TRANSPORTE",
-        tareas: [
-            "Terminar sistema del automóvil",
-            "Terminar sistema de la motocicleta",
-            "Crear panel de vehículos",
-            "Probar conducción",
-            "Revisar colisiones",
-            "Probar entrada y salida"
-        ]
-    },
-    {
-        nombre: "IDIOMAS Y ACCESIBILIDAD",
-        tareas: [
-            "Revisar traducción al español",
-            "Revisar traducción al inglés",
-            "Traducir nuevos diálogos",
-            "Revisar textos de interfaz",
-            "Probar opciones de idioma"
-        ]
-    },
-    {
-        nombre: "PRUEBAS Y OPTIMIZACIÓN",
-        tareas: [
-            "Probar movimiento",
-            "Probar inventario",
-            "Probar tienda",
-            "Probar sistema de guardado",
-            "Buscar errores",
-            "Revisar rendimiento",
-            "Probar en distintos dispositivos",
-            "Corregir errores encontrados"
-        ]
-    },
-    {
-        nombre: "PUBLICIDAD Y LANZAMIENTO",
-        tareas: [
-            "Preparar teaser",
-            "Preparar capturas del juego",
-            "Actualizar página oficial",
-            "Preparar anuncio de lanzamiento",
-            "Crear materiales promocionales",
-            "Preparar versión beta",
-            "Revisar versión final"
-        ]
-    }
-];
-
-
-/* CREAR TAREAS */
-
-function crearTareas() {
-    const contenedor = document.getElementById("lista-tareas");
-    contenedor.innerHTML = "";
-
-    categorias.forEach((categoria, i) => {
-        const caja = document.createElement("div");
-        caja.className = "categoria";
-
-        const titulo = document.createElement("h3");
-        titulo.textContent = categoria.nombre;
-
-        const fondo = document.createElement("div");
-        fondo.className = "progreso-fondo";
-
-        const barra = document.createElement("div");
-        barra.className = "progreso-barra";
-        barra.id = "barra-" + i;
-
-        fondo.appendChild(barra);
-
-        const texto = document.createElement("p");
-        texto.className = "progreso-texto";
-        texto.id = "texto-" + i;
-
-        caja.appendChild(titulo);
-        caja.appendChild(fondo);
-        caja.appendChild(texto);
-
-        categoria.tareas.forEach((tarea, j) => {
-            const etiqueta = document.createElement("label");
-            etiqueta.className = "tarea";
-
-            const casilla = document.createElement("input");
-            casilla.type = "checkbox";
-            casilla.checked =
-                localStorage.getItem("tia_" + i + "_" + j) === "true";
-
-            casilla.addEventListener("change", function() {
-                localStorage.setItem(
-                    "tia_" + i + "_" + j,
-                    casilla.checked
-                );
-                actualizarProgreso();
-            });
-
-            etiqueta.appendChild(casilla);
-            etiqueta.appendChild(document.createTextNode(tarea));
-            caja.appendChild(etiqueta);
-        });
-
-        contenedor.appendChild(caja);
-    });
-
-    actualizarProgreso();
-}
-
-
-/* ACTUALIZAR PROGRESO */
-
-function actualizarProgreso() {
-    let total = 0;
-    let completadas = 0;
-
-    categorias.forEach((categoria, i) => {
-        let hechas = 0;
-
-        categoria.tareas.forEach((tarea, j) => {
-            total++;
-
-            if (localStorage.getItem("tia_" + i + "_" + j) === "true") {
-                hechas++;
-                completadas++;
-            }
-        });
-
-        const porcentaje =
-            Math.round((hechas / categoria.tareas.lengt
+        
