@@ -115,7 +115,7 @@ function actualizarContador(){
 actualizarContador();setInterval(actualizarContador,1000);
 
 /* CONTRASEÑA DE DESARROLLADORES */
-const CONTRASENA="Adventure0";
+const CONTRASENA="TIA_TDOM1938_UMBRAL2025";
 function mostrarContrasena(){const campo=document.getElementById("contrasena"),boton=document.getElementById("ver-clave");if(campo.type==="password"){campo.type="text";boton.textContent="OCULTAR";}else{campo.type="password";boton.textContent="VER";}}
 function iniciarSesion(){const clave=document.getElementById("contrasena").value,error=document.getElementById("error-login");if(clave===CONTRASENA&&CONTRASENA!=="PONER_TU_CLAVE_ACTUAL"){sessionStorage.setItem("tia_sesion","activa");document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";error.textContent="";cargarTareas();}else{error.textContent="CONTRASEÑA INCORRECTA.";}}
 function cerrarSesion(){sessionStorage.removeItem("tia_sesion");document.getElementById("panel").style.display="none";document.getElementById("login").style.display="block";document.getElementById("contrasena").value="";document.getElementById("ver-clave").textContent="VER";document.getElementById("contrasena").type="password";document.getElementById("error-login").textContent="";}
