@@ -1194,7 +1194,58 @@ document.getElementById("iniciar-minijuego").addEventListener("click", function(
 
     this.style.display = "none";
 });
+
+<script>
+const botonInicio = document.getElementById("iniciar-minijuego");
+const zona = document.getElementById("zona-minijuego");
+
+botonInicio.addEventListener("click", function() {
+    zona.hidden = false;
+    botonInicio.style.display = "none";
+
+    zona.innerHTML = `
+        <p>ARCHIVO 001 // DESAFÍO 01</p>
+
+        <p>
+            No tengo boca, pero puedo responder.
+            No tengo cuerpo, pero puedo repetir lo que escucho.
+            ¿Qué soy?
+        </p>
+
+        <input
+            type="text"
+            id="respuesta-acertijo"
+            placeholder="ESCRIBIR RESPUESTA"
+        >
+
+        <button id="comprobar-respuesta">
+            COMPROBAR
+        </button>
+
+        <p id="resultado-acertijo"></p>
+    `;
+
+    document.getElementById("comprobar-respuesta")
+    .addEventListener("click", comprobarRespuesta);
+});
+
+function comprobarRespuesta() {
+    const respuesta = document
+        .getElementById("respuesta-acertijo")
+        .value.trim().toUpperCase();
+
+    const resultado = document.getElementById("resultado-acertijo");
+
+    if (respuesta === "ECO") {
+        resultado.textContent = "RESPUESTA CORRECTA. ARCHIVO 002 DESBLOQUEADO.";
+        resultado.style.color = "#9dbb91";
+    } else {
+        resultado.textContent = "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
+        resultado.style.color = "#b28c72";
+    }
+}
 </script>
+    
     
 
 </body>
