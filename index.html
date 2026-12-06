@@ -1084,7 +1084,118 @@ function actualizarProgreso() {
 
 comprobarSesion();
 
+
+<section id="archivo-001" class="archivo-001">
+    <div class="terminal">
+        <p class="terminal-status">SISTEMA ARCHIVO // CONEXIÓN ESTABLECIDA</p>
+
+        <h2>ARCHIVO 001</h2>
+        <h3>TERMINAL ABANDONADA</h3>
+
+        <div class="terminal-line"></div>
+
+        <p class="terminal-message">
+            Bienvenido al sistema de archivos.
+            <br>
+            El acceso a la banda sonora está restringido.
+        </p>
+
+        <p class="terminal-warning">
+            SE REQUIERE AUTORIZACIÓN
+        </p>
+
+        <button id="iniciar-minijuego">
+            INICIAR DESAFÍO
+        </button>
+
+        <div id="zona-minijuego" hidden>
+            <p>DESAFÍO EN PREPARACIÓN...</p>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.archivo-001 {
+    background: #090b09;
+    padding: 60px 20px;
+    color: #b5c7ae;
+    font-family: monospace;
+}
+
+.terminal {
+    max-width: 650px;
+    margin: auto;
+    padding: 30px;
+    background: #101510;
+    border: 1px solid #52634e;
+    box-shadow: 0 0 25px #263d28;
+    text-align: center;
+}
+
+.terminal-status {
+    color: #71866d;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.terminal h2 {
+    font-size: 38px;
+    letter-spacing: 5px;
+}
+
+.terminal h3 {
+    color: #879b80;
+    letter-spacing: 3px;
+}
+
+.terminal-line {
+    height: 1px;
+    background: #52634e;
+    margin: 25px 0;
+}
+
+.terminal-message {
+    line-height: 1.8;
+}
+
+.terminal-warning {
+    color: #b28c72;
+    margin: 25px 0;
+}
+
+.terminal button {
+    background: #263d28;
+    color: #d6e2d1;
+    border: 1px solid #71866d;
+    padding: 15px 25px;
+    cursor: pointer;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+.terminal button:hover {
+    background: #3b593d;
+}
+
+#zona-minijuego {
+    margin-top: 30px;
+    border-top: 1px solid #52634e;
+    padding-top: 20px;
+}
+</style>
+
+<script>
+document.getElementById("iniciar-minijuego").addEventListener("click", function() {
+    document.getElementById("zona-minijuego").hidden = false;
+    document.getElementById("zona-minijuego").innerHTML =
+        "<p>INICIANDO ARCHIVO 001...</p>" +
+        "<p>PREPARANDO PRIMER DESAFÍO...</p>";
+
+    this.style.display = "none";
+});
 </script>
+    
 
 </body>
 </html>
