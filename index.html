@@ -1229,6 +1229,7 @@ botonInicio.addEventListener("click", function() {
     .addEventListener("click", comprobarRespuesta);
 });
 
+
 function comprobarRespuesta() {
     const respuesta = document
         .getElementById("respuesta-acertijo")
@@ -1237,16 +1238,157 @@ function comprobarRespuesta() {
     const resultado = document.getElementById("resultado-acertijo");
 
     if (respuesta === "ECO") {
-        resultado.textContent = "RESPUESTA CORRECTA. ARCHIVO 002 DESBLOQUEADO.";
-        resultado.style.color = "#9dbb91";
+        zona.innerHTML = `
+            <p>ARCHIVO 001 // DESAFÍO 02</p>
+
+            <p>
+                Cuanto más me quitas, más grande me vuelvo.
+                ¿Qué soy?
+            </p>
+
+            <input
+                type="text"
+                id="respuesta-acertijo-2"
+                placeholder="ESCRIBIR RESPUESTA"
+            >
+
+            <button id="comprobar-respuesta-2">
+                COMPROBAR
+            </button>
+
+            <p id="resultado-acertijo-2"></p>
+        `;
+
+        document.getElementById("comprobar-respuesta-2")
+            .addEventListener("click", comprobarSegundo);
     } else {
         resultado.textContent = "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
         resultado.style.color = "#b28c72";
     }
 }
-</script>
+
+
+function comprobarSegundo() {
+    const respuesta = document
+        .getElementById("respuesta-acertijo-2")
+        .value.trim().toUpperCase();
+
+    const resultado = document.getElementById("resultado-acertijo-2");
+
+    if (respuesta === "AGUJERO" || respuesta === "UN AGUJERO") {
+        zona.innerHTML = `
+            <p>ARCHIVO 003 // ÚLTIMO DESAFÍO</p>
+
+            <p>
+                Tengo ciudades, pero no casas.
+                Tengo caminos, pero no vehículos.
+                Tengo ríos, pero no agua.
+                ¿Qué soy?
+            </p>
+
+            <input
+                type="text"
+                id="respuesta-acertijo-3"
+                placeholder="ESCRIBIR RESPUESTA"
+            >
+
+            <button id="comprobar-respuesta-3">
+                COMPROBAR
+            </button>
+
+            <p id="resultado-acertijo-3"></p>
+        `;
+
+        document.getElementById("comprobar-respuesta-3")
+            .addEventListener("click", comprobarTercero);
+    } else {
+        resultado.textContent = "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
+        resultado.style.color = "#b28c72";
+    }
+}
+
+
+function comprobarTercero() {
+    const respuesta = document
+        .getElementById("respuesta-acertijo-3")
+        .value.trim().toUpperCase();
+
+    if (respuesta === "MAPA" || respuesta === "UN MAPA") {
+        zona.innerHTML = `
+            <p>ARCHIVO 003 // COMPLETADO</p>
+
+            <h3>DESAFÍO SUPERADO</h3>
+
+            <p>TODOS LOS REGISTROS HAN SIDO RECUPERADOS.</p>
+
+            <div style="
+                border: 1px solid #71866d;
+                padding: 20px;
+                margin-top: 25px;
+            ">
+                <p>RECOMPENSA DESBLOQUEADA</p>
+                <p>THE INTERCONTINENTAL ADVENTURE</p>
+                <h2 style="color:#b5c7ae;">TIA-OST-001</h2>
+                <p>CÓDIGO DE ACCESO A LA BANDA SONORA</p>
+            </div>
+
+            <p>EL ARCHIVO DE AUDIO ESTÁ LISTO PARA SER CONSULTADO.</p>
+        `;
+    } else {
+        document.getElementById("resultado-acertijo-3").textContent =
+            "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
+    }
+                                }
     
-    
+
+<section id="acceso-ost" class="archivo-001">
+    <div class="terminal">
+        <h2>ARCHIVO DE AUDIO</h2>
+        <p>INTRODUZCA EL CÓDIGO DE AUTORIZACIÓN</p>
+
+        <input
+            type="text"
+            id="codigo-ost"
+            placeholder="TIA-OST-XXXX"
+        >
+
+        <button id="validar-ost">ACCEDER</button>
+
+        <p id="mensaje-ost"></p>
+
+        <div id="reproductor-ost" hidden>
+            <h3>ARCHIVO DE AUDIO DESBLOQUEADO</h3>
+            <p>THE INTERCONTINENTAL ADVENTURE — OST</p>
+
+            <audio controls>
+                <source src="ost.mp3" type="audio/mpeg">
+                Tu navegador no puede reproducir este audio.
+            </audio>
+        </div>
+    </div>
+</section>
+
+<script>
+document.getElementById("validar-ost").addEventListener("click", function() {
+    const codigo = document
+        .getElementById("codigo-ost")
+        .value.trim().toUpperCase();
+
+    const mensaje = document.getElementById("mensaje-ost");
+    const reproductor = document.getElementById("reproductor-ost");
+
+    if (codigo === "TIA-OST-001") {
+        mensaje.textContent = "AUTORIZACIÓN ACEPTADA.";
+        mensaje.style.color = "#9dbb91";
+        reproductor.hidden = false;
+    } else {
+        mensaje.textContent = "CÓDIGO INCORRECTO.";
+        mensaje.style.color = "#b28c72";
+        reproductor.hidden = true;
+    }
+});
+        </script>
+                                            
 
 </body>
 </html>
