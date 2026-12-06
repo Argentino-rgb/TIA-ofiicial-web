@@ -1005,4 +1005,372 @@ function iniciarSesion() {
 
         error.textContent = "";
 
-        carg
+         cargarTareas();
+    } else {
+        error.textContent = "CONTRASEÑA INCORRECTA.";
+    }
+}
+
+function cerrarSesion() {
+    sessionStorage.removeItem("tia_sesion");
+    document.getElementById("panel").style.display = "none";
+    document.getElementById("login").style.display = "block";
+    document.getElementById("contrasena").value = "";
+    document.getElementById("ver-clave").textContent = "VER";
+    document.getElementById("contrasena").type = "password";
+    document.getElementById("error-login").textContent = "";
+}
+
+function comprobarSesion() {
+    if (sessionStorage.getItem("tia_sesion") === "activa") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("panel").style.display = "block";
+        cargarTareas();
+    }
+}
+
+/* CATEGORÍAS Y TAREAS */
+const categorias = [
+    {
+        nombre: "ARTE Y DISEÑO",
+        tareas: [
+            "Terminar sprites de la barra de vida.",
+            "Terminar sprites de la barra de cordura.",
+            "Diseñar iconos de inventario.",
+            "Diseñar iconos de objetos.",
+            "Terminar animaciones del personaje.",
+            "Diseñar cartel de la tienda.",
+            "Diseñar iconos de vehículos.",
+            "Revisar el estilo visual general.",
+            "Crear elementos visuales para el menú.",
+            "Revisar las paletas de colores."
+        ]
+    },
+    {
+        nombre: "PROGRAMACIÓN",
+        tareas: [
+            "Revisar el movimiento del jugador.",
+            "Terminar el sistema de inventario.",
+            "Programar el sistema de monedas y fragmentos.",
+            "Terminar la tienda del juego.",
+            "Programar el sistema de salud.",
+            "Programar el sistema de cordura.",
+            "Terminar el sistema de guardado.",
+            "Programar el menú de pausa.",
+            "Revisar errores de los scripts.",
+            "Optimizar el funcionamiento general."
+        ]
+    },
+    {
+        nombre: "MAPAS Y ESCENARIOS",
+        tareas: [
+            "Terminar el diseño del laboratorio.",
+            "Crear nuevas habitaciones.",
+            "Diseñar zonas de exploración.",
+            "Agregar elementos interactivos.",
+            "Crear zonas secretas.",
+            "Revisar las colisiones.",
+            "Agregar puntos de aparición.",
+            "Mejorar la iluminación de escenarios."
+        ]
+    },
+    {
+        nombre: "PERSONAJES Y ENTIDADES",
+        tareas: [
+            "Terminar el diseño del explorador.",
+            "Revisar las animaciones del explorador.",
+            "Diseñar nuevas entidades.",
+            "Programar el comportamiento de las entidades.",
+            "Crear animaciones de movimiento.",
+            "Crear animaciones de aparición.",
+            "Revisar las colisiones de personajes."
+        ]
+    },
+    {
+        nombre: "SONIDO Y MÚSICA",
+        tareas: [
+            "Agregar sonidos ambientales.",
+            "Crear sonidos de puertas.",
+            "Agregar sonidos de interacción.",
+            "Preparar música de exploración.",
+            "Preparar sonidos de tensión.",
+            "Revisar los niveles de volumen."
+        ]
+    },
+    {
+        nombre: "HISTORIA Y NARRATIVA",
+        tareas: [
+            "Revisar la historia principal.",
+            "Terminar los diálogos.",
+            "Agregar documentos y notas.",
+            "Diseñar secretos narrativos.",
+            "Revisar la historia de John Bartel.",
+            "Preparar el final del juego.",
+            "Revisar la coherencia de la historia."
+        ]
+    },
+    {
+        nombre: "INTERFAZ Y MENÚS",
+        tareas: [
+            "Terminar el menú principal.",
+            "Terminar el menú de opciones.",
+            "Revisar el inventario visual.",
+            "Terminar la interfaz de la tienda.",
+            "Revisar los botones de interacción.",
+            "Terminar la pantalla de pausa.",
+            "Revisar la interfaz de salud.",
+            "Revisar la interfaz de cordura."
+        ]
+    },
+    {
+        nombre: "VEHÍCULOS Y TRANSPORTE",
+        tareas: [
+            "Crear el sistema de aparición de vehículos.",
+            "Programar el automóvil.",
+            "Programar la motocicleta.",
+            "Crear el sistema para entrar y salir.",
+            "Revisar el movimiento del automóvil.",
+            "Revisar el movimiento de la motocicleta.",
+            "Probar los vehículos en los escenarios."
+        ]
+    },
+    {
+        nombre: "IDIOMAS Y ACCESIBILIDAD",
+        tareas: [
+            "Revisar la traducción al español.",
+            "Revisar la traducción al inglés.",
+            "Traducir los diálogos.",
+            "Traducir los menús.",
+            "Revisar los textos de los objetos.",
+            "Probar el selector de idioma."
+        ]
+    },
+    {
+        nombre: "PRUEBAS Y OPTIMIZACIÓN",
+        tareas: [
+            "Probar el juego completo.",
+            "Detectar errores de programación.",
+            "Revisar las colisiones.",
+            "Probar el sistema de guardado.",
+            "Revisar el rendimiento.",
+            "Corregir errores visuales.",
+            "Realizar pruebas de jugabilidad.",
+            "Revisar la versión beta."
+        ]
+    },
+    {
+        nombre: "PUBLICIDAD Y LANZAMIENTO",
+        tareas: [
+            "Preparar el tráiler oficial.",
+            "Preparar imágenes promocionales.",
+            "Actualizar la página web.",
+            "Preparar publicaciones oficiales.",
+            "Preparar el anuncio de lanzamiento.",
+            "Revisar la fecha de lanzamiento.",
+            "Preparar el material de presentación."
+        ]
+    }
+];
+    function cargarTareas() {
+    const contenedor = document.getElementById("lista-categorias");
+    contenedor.innerHTML = "";
+
+    categorias.forEach(function(categoria, indiceCategoria) {
+        const caja = document.createElement("div");
+        caja.className = "categoria";
+
+        const titulo = document.createElement("h3");
+        titulo.textContent = categoria.nombre;
+        caja.appendChild(titulo);
+
+        const progreso = document.createElement("div");
+        progreso.className = "progreso-categoria";
+
+        const barra = document.createElement("div");
+        barra.id = "barra-" + indiceCategoria;
+        progreso.appendChild(barra);
+        caja.appendChild(progreso);
+
+        const textoProgreso = document.createElement("p");
+        textoProgreso.id = "texto-" + indiceCategoria;
+        caja.appendChild(textoProgreso);
+
+        categoria.tareas.forEach(function(tarea, indiceTarea) {
+            const etiqueta = document.createElement("label");
+            etiqueta.className = "tarea";
+
+            const casilla = document.createElement("input");
+            casilla.type = "checkbox";
+
+            const clave = "tia_" + indiceCategoria + "_" + indiceTarea;
+            casilla.checked = localStorage.getItem(clave) === "true";
+
+            const texto = document.createElement("span");
+            texto.textContent = tarea;
+
+            if (casilla.checked) etiqueta.classList.add("completada");
+
+            casilla.addEventListener("change", function() {
+                localStorage.setItem(clave, casilla.checked);
+                etiqueta.classList.toggle("completada", casilla.checked);
+                actualizarProgreso();
+            });
+
+            etiqueta.appendChild(casilla);
+            etiqueta.appendChild(texto);
+            caja.appendChild(etiqueta);
+        });
+
+        contenedor.appendChild(caja);
+    });
+
+    actualizarProgreso();
+}
+
+function actualizarProgreso() {
+    let totalTareas = 0;
+    let tareasCompletadas = 0;
+
+    categorias.forEach(function(categoria, indiceCategoria) {
+        const totalCategoria = categoria.tareas.length;
+        let completadasCategoria = 0;
+
+        categoria.tareas.forEach(function(tarea, indiceTarea) {
+            const clave = "tia_" + indiceCategoria + "_" + indiceTarea;
+            if (localStorage.getItem(clave) === "true") {
+                completadasCategoria++;
+                tareasCompletadas++;
+            }
+            totalTareas++;
+        });
+
+        const porcentajeCategoria = totalCategoria === 0 ? 0 :
+            Math.round(completadasCategoria / totalCategoria * 100);
+
+        const barra = document.getElementById("barra-" + indiceCategoria);
+        const texto = document.getElementById("texto-" + indiceCategoria);
+
+        if (barra) barra.style.width = porcentajeCategoria + "%";
+        if (texto) {
+            texto.textContent = completadasCategoria + " de " +
+                totalCategoria + " tareas completadas";
+        }
+    });
+
+    const porcentajeGeneral = totalTareas === 0 ? 0 :
+        Math.round(tareasCompletadas / totalTareas * 100);
+
+    document.getElementById("barra-general").style.width = porcentajeGeneral + "%";
+    document.getElementById("porcentaje-general").textContent =
+        porcentajeGeneral + "% COMPLETADO";
+}
+
+/* ARCHIVO 001: TRES ACERTIJOS */
+const botonInicio = document.getElementById("iniciar-minijuego");
+const zona = document.getElementById("zona-minijuego");
+
+botonInicio.addEventListener("click", function() {
+    zona.hidden = false;
+    botonInicio.style.display = "none";
+    mostrarPrimerDesafio();
+});
+
+function mostrarPrimerDesafio() {
+    zona.innerHTML = `
+        <p>ARCHIVO 001 // DESAFÍO 01</p>
+        <p>No tengo boca, pero puedo responder. No tengo cuerpo, pero puedo repetir lo que escucho. ¿Qué soy?</p>
+        <input type="text" id="respuesta-1" placeholder="ESCRIBIR RESPUESTA">
+        <button id="comprobar-1">COMPROBAR</button>
+        <p id="resultado-1" class="mensaje-terminal"></p>
+    `;
+    document.getElementById("comprobar-1").addEventListener("click", comprobarPrimero);
+    }
+function comprobarPrimero() {
+    const respuesta = document.getElementById("respuesta-1").value.trim().toUpperCase();
+    if (respuesta === "ECO") {
+        mostrarSegundoDesafio();
+    } else {
+        document.getElementById("resultado-1").textContent =
+            "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
+    }
+}
+
+function mostrarSegundoDesafio() {
+    zona.innerHTML = `
+        <p>ARCHIVO 002 // DESAFÍO 02</p>
+        <p>Cuanto más me quitas, más grande me vuelvo. ¿Qué soy?</p>
+        <input type="text" id="respuesta-2" placeholder="ESCRIBIR RESPUESTA">
+        <button id="comprobar-2">COMPROBAR</button>
+        <p id="resultado-2" class="mensaje-terminal"></p>
+    `;
+    document.getElementById("comprobar-2").addEventListener("click", comprobarSegundo);
+}
+
+function comprobarSegundo() {
+    const respuesta = document.getElementById("respuesta-2").value.trim().toUpperCase();
+    if (respuesta === "AGUJERO" || respuesta === "UN AGUJERO") {
+        mostrarTercerDesafio();
+    } else {
+        document.getElementById("resultado-2").textContent =
+            "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
+    }
+}
+
+function mostrarTercerDesafio() {
+    zona.innerHTML = `
+        <p>ARCHIVO 003 // ÚLTIMO DESAFÍO</p>
+        <p>Tengo ciudades, pero no casas. Tengo caminos, pero no vehículos. Tengo ríos, pero no agua. ¿Qué soy?</p>
+        <input type="text" id="respuesta-3" placeholder="ESCRIBIR RESPUESTA">
+        <button id="comprobar-3">COMPROBAR</button>
+        <p id="resultado-3" class="mensaje-terminal"></p>
+    `;
+    document.getElementById("comprobar-3").addEventListener("click", comprobarTercero);
+}
+
+function comprobarTercero() {
+    const respuesta = document.getElementById("respuesta-3").value.trim().toUpperCase();
+
+    if (respuesta === "MAPA" || respuesta === "UN MAPA") {
+        zona.innerHTML = `
+            <p>ARCHIVO 003 // COMPLETADO</p>
+            <h3>DESAFÍO SUPERADO</h3>
+            <p>TODOS LOS REGISTROS HAN SIDO RECUPERADOS.</p>
+            <div class="terminal-line"></div>
+            <p>RECOMPENSA DESBLOQUEADA</p>
+            <h2>TIA-OST-001</h2>
+            <p>CÓDIGO DE ACCESO A LA BANDA SONORA</p>
+            <button id="ir-a-ost">ABRIR ARCHIVO DE AUDIO</button>
+        `;
+
+        document.getElementById("ir-a-ost").addEventListener("click", function() {
+            document.getElementById("acceso-ost").scrollIntoView({ behavior: "smooth" });
+            document.getElementById("codigo-ost").value = "TIA-OST-001";
+        });
+    } else {
+        document.getElementById("resultado-3").textContent =
+            "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
+    }
+}
+
+/* VALIDACIÓN DEL CÓDIGO OST */
+document.getElementById("validar-ost").addEventListener("click", function() {
+    const codigo = document.getElementById("codigo-ost").value.trim().toUpperCase();
+    const mensaje = document.getElementById("mensaje-ost");
+    const reproductor = document.getElementById("reproductor-ost");
+
+    if (codigo === "TIA-OST-001") {
+        mensaje.textContent = "AUTORIZACIÓN ACEPTADA.";
+        mensaje.style.color = "#9dbb91";
+        reproductor.hidden = false;
+    } else {
+        mensaje.textContent = "CÓDIGO INCORRECTO.";
+        mensaje.style.color = "#b28c72";
+        reproductor.hidden = true;
+    }
+});
+
+/* INICIAR */
+comprobarSesion();
+</script>
+</body>
+</html>
