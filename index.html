@@ -1,1373 +1,203 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>THE INTERCONTINENTAL ADVENTURE</title>
-
 <style>
-:root {
-    --fondo: #080808;
-    --panel: #111111;
-    --panel2: #191919;
-    --rojo: #702626;
-    --rojo-claro: #a33b3b;
-    --texto: #e6e1dc;
-    --gris: #99918a;
-    --borde: #35302e;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--fondo);
-    color: var(--texto);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(5,5,5,0.96);
-    border-bottom: 1px solid var(--borde);
-    padding: 14px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.logo img {
-    width: 65px;
-    height: 55px;
-    object-fit: contain;
-}
-
-.logo span {
-    font-size: 17px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-nav a {
-    color: var(--gris);
-    text-decoration: none;
-    font-size: 12px;
-    letter-spacing: 1px;
-    transition: 0.3s;
-}
-
-nav a:hover {
-    color: white;
-}
-
-section {
-    padding: 75px 8%;
-    border-bottom: 1px solid var(--borde);
-    scroll-margin-top: 90px;
-}
-
-h2 {
-    font-size: 27px;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-    text-transform: uppercase;
-}
-
-h3 {
-    margin-bottom: 12px;
-    letter-spacing: 1px;
-}
-
-p {
-    color: var(--gris);
-    margin-bottom: 15px;
-}
-
-.inicio {
-    min-height: 570px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    background:
-        linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.95)),
-        radial-gradient(ellipse at center, #402020 0%, #080808 70%);
-}
-
-.inicio h1 {
-    font-size: clamp(30px, 7vw, 65px);
-    letter-spacing: 5px;
-    line-height: 1.2;
-    margin-bottom: 20px;
-}
-
-.inicio p {
-    max-width: 650px;
-}
-
-.etiqueta {
-    color: var(--rojo-claro);
-    letter-spacing: 4px;
-    font-size: 12px;
-    margin-bottom: 18px;
-}
-
-.boton {
-    display: inline-block;
-    padding: 12px 24px;
-    background: var(--rojo);
-    color: white;
-    text-decoration: none;
-    border: 1px solid var(--rojo-claro);
-    margin-top: 15px;
-    cursor: pointer;
-    font-size: 13px;
-    letter-spacing: 1px;
-}
-
-.boton:hover {
-    background: var(--rojo-claro);
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 20px;
-}
-
-.tarjeta {
-    background: var(--panel);
-    border: 1px solid var(--borde);
-    padding: 25px;
-    min-height: 180px;
-}
-
-.tarjeta p {
-    font-size: 14px;
-}
-
-.estado {
-    display: inline-block;
-    color: #b68b76;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-top: 10px;
-}
-
-.tienda {
-    text-align: center;
-    background: #0d0b0b;
-}
-
-.tienda-caja {
-    max-width: 600px;
-    margin: auto;
-    padding: 35px;
-    background: var(--panel);
-    border: 1px solid var(--borde);
-}
-
-.tienda-caja h3 {
-    color: var(--rojo-claro);
-    letter-spacing: 3px;
-}
-
-.no-disponible {
-    display: inline-block;
-    border: 1px solid var(--rojo);
-    padding: 10px 20px;
-    color: #c58a82;
-    letter-spacing: 2px;
-    font-size: 12px;
-    margin-top: 15px;
-}
-
-.contador {
-    background: #100c0c;
-    text-align: center;
-}
-
-.contador-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(60px, 130px));
-    justify-content: center;
-    gap: 12px;
-    margin: 30px 0;
-}
-
-.contador-numero {
-    background: #171313;
-    border: 1px solid var(--borde);
-    padding: 20px 8px;
-}
-
-.contador-numero strong {
-    display: block;
-    font-size: 30px;
-    color: white;
-}
-
-.contador-numero span {
-    font-size: 10px;
-    color: var(--gris);
-    letter-spacing: 1px;
-}
-
-#mensaje-contador {
-    color: var(--rojo-claro);
-}
-
-.noticia {
-    border-left: 3px solid var(--rojo);
-    padding: 15px 20px;
-    background: var(--panel);
-    margin-bottom: 15px;
-}
-
-.noticia small {
-    color: var(--rojo-claro);
-    letter-spacing: 1px;
-}
-
-.contacto {
-    text-align: center;
-}
-
-footer {
-    padding: 30px 10px;
-    text-align: center;
-    background: #050505;
-    color: #666;
-    font-size: 12px;
-}
-
-/* DESARROLLADORES */
-
-.desarrolladores {
-    background: #0d0b0b;
-}
-
-.login-caja {
-    max-width: 450px;
-    margin: auto;
-    padding: 30px;
-    background: var(--panel);
-    border: 1px solid var(--borde);
-}
-
-.login-caja input,
-.login-caja button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 12px;
-    background: #080808;
-    color: white;
-    border: 1px solid var(--borde);
-}
-
-.login-caja button {
-    background: var(--rojo);
-    cursor: pointer;
-}
-
-.password-contenedor {
-    display: flex;
-    gap: 8px;
-}
-
-.password-contenedor input {
-    flex: 1;
-    min-width: 0;
-}
-
-.password-contenedor button {
-    width: auto;
-    min-width: 85px;
-    margin-top: 12px;
-}
-
-#error-login {
-    color: #d36b6b;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-#panel {
-    display: none;
-}
-
-.panel-cabecera {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.boton-salir {
-    padding: 10px 18px;
-    color: white;
-    background: #461b1b;
-    border: 1px solid #803333;
-    cursor: pointer;
-}
-
-.progreso-general {
-    background: #252020;
-    height: 14px;
-    margin: 15px 0 30px;
-    overflow: hidden;
-}
-
-#barra-general {
-    width: 0%;
-    height: 100%;
-    background: var(--rojo-claro);
-    transition: width 0.3s;
-}
-
-#porcentaje-general {
-    color: var(--rojo-claro);
-    font-size: 13px;
-}
-
-.categoria {
-    background: var(--panel);
-    border: 1px solid var(--borde);
-    padding: 20px;
-    margin-bottom: 18px;
-}
-
-.categoria h3 {
-    color: #c28c83;
-    font-size: 16px;
-}
-
-.progreso-categoria {
-    height: 7px;
-    background: #292323;
-    margin: 12px 0;
-}
-
-.progreso-categoria div {
-    height: 100%;
-    width: 0%;
-    background: var(--rojo-claro);
-    transition: width 0.3s;
-}
-
-.tarea {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 9px 0;
-    border-bottom: 1px solid #282323;
-    color: #c5bfba;
-    font-size: 14px;
-}
-
-.tarea input {
-    margin-top: 4px;
-    accent-color: var(--rojo-claro);
-}
-
-.tarea.completada span {
-    text-decoration: line-through;
-    color: #777;
-}
-
-/* ARCHIVO 001 */
-
-.archivo-001 {
-    background: #090b09;
-    color: #b5c7ae;
-    text-align: center;
-}
-
-.terminal {
-    max-width: 650px;
-    margin: auto;
-    padding: 30px;
-    background: #101510;
-    border: 1px solid #52634e;
-    box-shadow: 0 0 25px #263d28;
-}
-
-.terminal-status {
-    color: #71866d;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.terminal h2 {
-    font-size: 34px;
-    letter-spacing: 5px;
-}
-
-.terminal h3 {
-    color: #879b80;
-    letter-spacing: 3px;
-}
-
-.terminal-line {
-    height: 1px;
-    background: #52634e;
-    margin: 25px 0;
-}
-
-.terminal-message {
-    line-height: 1.8;
-}
-
-.terminal-warning {
-    color: #b28c72;
-    margin: 25px 0;
-}
-
-.terminal button {
-    background: #263d28;
-    color: #d6e2d1;
-    border: 1px solid #71866d;
-    padding: 14px 22px;
-    margin: 8px;
-    cursor: pointer;
-    font-family: monospace;
-    letter-spacing: 2px;
-}
-
-.terminal button:hover {
-    background: #3b593d;
-}
-
-.terminal input {
-    display: block;
-    box-sizing: border-box;
-    width: 100%;
-    max-width: 350px;
-    margin: 20px auto;
-    padding: 14px;
-    background: #090b09;
-    border: 1px solid #52634e;
-    color: #b5c7ae;
-    text-align: center;
-    font-family: monospace;
-}
-
-#zona-minijuego {
-    margin-top: 30px;
-    border-top: 1px solid #52634e;
-    padding-top: 20px;
-}
-
-#reproductor-ost {
-    margin-top: 25px;
-}
-
-#reproductor-ost audio {
-    width: 100%;
-    margin-top: 15px;
-}
-
-.mensaje-terminal {
-    margin-top: 15px;
-    color: #b5c7ae;
-}
-
-@media (max-width: 650px) {
-    header {
-        justify-content: center;
-    }
-
-    nav {
-        justify-content: center;
-    }
-
-    section {
-        padding: 55px 6%;
-    }
-
-    .contador-grid {
-        grid-template-columns: repeat(2, minmax(80px, 130px));
-    }
-
-    .logo span {
-        font-size: 14px;
-    }
-
-    .terminal {
-        padding: 20px;
-    }
-}
-</style>
+:root{--fondo:#080808;--panel:#111;--panel2:#191919;--rojo:#702626;--rojo-claro:#a33b3b;--texto:#e6e1dc;--gris:#99918a;--borde:#35302e}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--texto);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:100;background:rgba(5,5,5,.96);border-bottom:1px solid var(--borde);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}
+.logo{display:flex;align-items:center;gap:12px}.logo img{width:65px;height:55px;object-fit:contain}.logo span{font-size:17px;font-weight:bold;letter-spacing:2px}
+nav{display:flex;flex-wrap:wrap;gap:15px}nav a{color:var(--gris);text-decoration:none;font-size:12px;letter-spacing:1px}nav a:hover{color:white}
+section{padding:75px 8%;border-bottom:1px solid var(--borde);scroll-margin-top:90px}
+h2{font-size:27px;letter-spacing:3px;margin-bottom:25px;text-transform:uppercase}h3{margin-bottom:12px;letter-spacing:1px}
+p{color:var(--gris);margin-bottom:15px}
+.inicio{min-height:570px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.95)),radial-gradient(ellipse at center,#402020 0%,#080808 70%)}
+.inicio h1{font-size:clamp(30px,7vw,65px);letter-spacing:5px;line-height:1.2;margin-bottom:20px}.inicio p{max-width:650px}
+.etiqueta{color:var(--rojo-claro);letter-spacing:4px;font-size:12px;margin-bottom:18px}
+.boton{display:inline-block;padding:12px 24px;background:var(--rojo);color:white;text-decoration:none;border:1px solid var(--rojo-claro);margin-top:15px;cursor:pointer;font-size:13px;letter-spacing:1px}
+.boton:hover{background:var(--rojo-claro)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.tarjeta{background:var(--panel);border:1px solid var(--borde);padding:25px;min-height:180px}.tarjeta p{font-size:14px}
+.estado{display:inline-block;color:#b68b76;font-size:11px;letter-spacing:2px;margin-top:10px}
+.tienda{text-align:center;background:#0d0b0b}.tienda-caja{max-width:600px;margin:auto;padding:35px;background:var(--panel);border:1px solid var(--borde)}.tienda-caja h3{color:var(--rojo-claro);letter-spacing:3px}
+.no-disponible{display:inline-block;border:1px solid var(--rojo);padding:10px 20px;color:#c58a82;letter-spacing:2px;font-size:12px;margin-top:15px}
+.contador{background:#100c0c;text-align:center}.contador-grid{display:grid;grid-template-columns:repeat(4,minmax(60px,130px));justify-content:center;gap:12px;margin:30px 0}
+.contador-numero{background:#171313;border:1px solid var(--borde);padding:20px 8px}.contador-numero strong{display:block;font-size:30px;color:white}.contador-numero span{font-size:10px;color:var(--gris);letter-spacing:1px}#mensaje-contador{color:var(--rojo-claro)}
+.noticia{border-left:3px solid var(--rojo);padding:15px 20px;background:var(--panel);margin-bottom:15px}.noticia small{color:var(--rojo-claro);letter-spacing:1px}
+.contacto{text-align:center}footer{padding:30px 10px;text-align:center;background:#050505;color:#666;font-size:12px}
+.desarrolladores{background:#0d0b0b}.login-caja{max-width:450px;margin:auto;padding:30px;background:var(--panel);border:1px solid var(--borde)}
+.login-caja input,.login-caja button{width:100%;padding:13px;margin-top:12px;background:#080808;color:white;border:1px solid var(--borde)}.login-caja button{background:var(--rojo);cursor:pointer}
+.password-contenedor{display:flex;gap:8px}.password-contenedor input{flex:1;min-width:0}.password-contenedor button{width:auto;min-width:85px;margin-top:12px}
+#error-login{color:#d36b6b;font-size:13px;margin-top:12px}#panel{display:none}.panel-cabecera{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.boton-salir{padding:10px 18px;color:white;background:#461b1b;border:1px solid #803333;cursor:pointer}
+.progreso-general{background:#252020;height:14px;margin:15px 0 30px;overflow:hidden}#barra-general{width:0%;height:100%;background:var(--rojo-claro);transition:width .3s}
+#porcentaje-general{color:var(--rojo-claro);font-size:13px}.categoria{background:var(--panel);border:1px solid var(--borde);padding:20px;margin-bottom:18px}
+.categoria h3{color:#c28c83;font-size:16px}.progreso-categoria{height:7px;background:#292323;margin:12px 0}.progreso-categoria div{height:100%;width:0%;background:var(--rojo-claro);transition:width .3s}
+.tarea{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #282323;color:#c5bfba;font-size:14px}.tarea input{margin-top:4px;accent-color:var(--rojo-claro)}.tarea.completada span{text-decoration:line-through;color:#777}
+.archivo-001{background:#090b09;color:#b5c7ae;text-align:center}.terminal{max-width:650px;margin:auto;padding:30px;background:#101510;border:1px solid #52634e;box-shadow:0 0 25px #263d28}
+.terminal-status{color:#71866d;font-size:11px;letter-spacing:2px}.terminal h2{font-size:34px;letter-spacing:5px}.terminal h3{color:#879b80;letter-spacing:3px}
+.terminal-line{height:1px;background:#52634e;margin:25px 0}.terminal-message{line-height:1.8}.terminal-warning{color:#b28c72;margin:25px 0}
+.terminal button{background:#263d28;color:#d6e2d1;border:1px solid #71866d;padding:14px 22px;margin:8px;cursor:pointer;font-family:monospace;letter-spacing:2px}.terminal button:hover{background:#3b593d}
+.terminal input{display:block;box-sizing:border-box;width:100%;max-width:350px;margin:20px auto;padding:14px;background:#090b09;border:1px solid #52634e;color:#b5c7ae;text-align:center;font-family:monospace}
+#zona-minijuego{margin-top:30px;border-top:1px solid #52634e;padding-top:20px}#reproductor-ost{margin-top:25px}#reproductor-ost audio{width:100%;margin-top:15px}
+.mensaje-terminal{margin-top:15px;color:#b5c7ae}.desafio-progreso{color:#879b80;font-size:12px;letter-spacing:2px}
+@media(max-width:650px){header{justify-content:center}nav{justify-content:center}section{padding:55px 6%}.contador-grid{grid-template-columns:repeat(2,minmax(80px,130px))}.logo span{font-size:14px}.terminal{padding:20px}}
+    </style>
 </head>
-
 <body>
-
 <header>
-    <div class="logo">
-        <img src="1000009523.png" alt="Logo de THE INTERCONTINENTAL ADVENTURE">
-        <span>THE INTERCONTINENTAL ADVENTURE</span>
-    </div>
-
-    <nav>
-        <a href="#inicio">INICIO</a>
-        <a href="#juegos">PROYECTOS</a>
-        <a href="#tienda">TIENDA</a>
-        <a href="#noticias">NOTICIAS</a>
-        <a href="#multimedia">MULTIMEDIA</a>
-        <a href="#nosotros">NOSOTROS</a>
-        <a href="#lanzamiento">LANZAMIENTO</a>
-        <a href="#contacto">CONTACTO</a>
-    </nav>
+<div class="logo"><img src="1000009523.png" alt="Logo de THE INTERCONTINENTAL ADVENTURE"><span>THE INTERCONTINENTAL ADVENTURE</span></div>
+<nav>
+<a href="#inicio">INICIO</a><a href="#juegos">PROYECTOS</a><a href="#tienda">TIENDA</a><a href="#noticias">NOTICIAS</a><a href="#multimedia">MULTIMEDIA</a><a href="#nosotros">NOSOTROS</a><a href="#lanzamiento">LANZAMIENTO</a><a href="#contacto">CONTACTO</a>
+</nav>
 </header>
-
 <main>
+<section class="inicio" id="inicio"><div class="etiqueta">ESTUDIO INDEPENDIENTE</div><h1>THE INTERCONTINENTAL ADVENTURE</h1><p>Historias, mundos y experiencias creadas para explorar lo desconocido. Cada proyecto es una nueva aventura.</p><a href="#juegos" class="boton">EXPLORAR PROYECTOS</a></section>
+<section id="juegos"><div class="etiqueta">NUESTROS PROYECTOS</div><h2>Juegos y producciones</h2><div class="grid">
+<article class="tarjeta"><h3>THE DOOR OF MISTERY</h3><p>Un proyecto de terror ambientado en un laboratorio marcado por un acontecimiento que cambió todo. Hay secretos que deberían permanecer ocultos.</p><span class="estado">EN DESARROLLO</span></article>
+<article class="tarjeta"><h3>UMBRAL 0</h3><p>La Ciudad Sellada. Una producción cinematográfica que explora un lugar donde el pasado todavía deja sus huellas.</p><span class="estado">EN DESARROLLO</span></article>
+<article class="tarjeta"><h3>PRÓXIMOS PROYECTOS</h3><p>Nuevas ideas y experiencias se encuentran en distintas etapas de planificación.</p><span class="estado">MÁS INFORMACIÓN PRÓXIMAMENTE</span></article>
+</div></section>
+<section class="tienda" id="tienda"><div class="etiqueta">TIENDA OFICIAL</div><h2>Próximamente</h2><div class="tienda-caja"><h3>TIENDA NO DISPONIBLE</h3><p>La tienda oficial todavía se encuentra en preparación. Estamos trabajando para ofrecer novedades en el futuro.</p><div class="no-disponible">COMING SOON</div></div></section>
+<section id="noticias"><div class="etiqueta">ACTUALIZACIONES</div><h2>Noticias</h2>
+<div class="noticia"><small>ACTUALIZACIÓN</small><h3>La página oficial está en construcción</h3><p>Estamos preparando este espacio para compartir información sobre nuestros proyectos y sus avances.</p></div>
+<div class="noticia"><small>PRÓXIMAMENTE</small><h3>Nuevas novedades</h3><p>Más información sobre los proyectos será publicada a medida que avance su desarrollo.</p></div></section>
+<section id="multimedia"><div class="etiqueta">CONTENIDO OFICIAL</div><h2>Multimedia</h2><div class="grid">
+<article class="tarjeta"><h3>TRÁILERS</h3><p>Próximamente se publicarán los avances oficiales.</p></article><article class="tarjeta"><h3>IMÁGENES</h3><p>Material visual de nuestros proyectos.</p></article>
+<article class="tarjeta"><h3>DETRÁS DE ESCENA</h3><p>Detalles del proceso creativo y de desarrollo.</p></article>
+<article class="tarjeta"><h3>ARCHIVO DE AUDIO</h3><p>Un archivo restringido contiene material sonoro de THE INTERCONTINENTAL ADVENTURE.</p><a href="#archivo-001" class="boton">ABRIR ARCHIVO 001</a></article>
+</div></section>
+<section id="nosotros"><div class="etiqueta">QUIÉNES SOMOS</div><h2>Sobre nosotros</h2><p>THE INTERCONTINENTAL ADVENTURE es un proyecto independiente dedicado a crear videojuegos, historias y producciones originales.</p><p>Nuestro objetivo es construir mundos propios, desarrollar experiencias diferentes y compartir cada etapa del proceso creativo con nuestra comunidad.</p></section>
+<section class="contador" id="lanzamiento"><div class="etiqueta">MARCA LA FECHA</div><h2>Cuenta regresiva</h2><p>Próximo lanzamiento: 20 de noviembre de 2027.</p><div class="contador-grid">
+<div class="contador-numero"><strong id="dias">000</strong><span>DÍAS</span></div><div class="contador-numero"><strong id="horas">00</strong><span>HORAS</span></div><div class="contador-numero"><strong id="minutos">00</strong><span>MINUTOS</span></div><div class="contador-numero"><strong id="segundos">00</strong><span>SEGUNDOS</span></div>
+</div><p id="mensaje-contador">EL TIEMPO SIGUE AVANZANDO...</p></section>
+<section class="contacto" id="contacto"><div class="etiqueta">MANTENTE INFORMADO</div><h2>Contacto</h2><p>Próximamente encontrarás aquí nuestros canales oficiales de comunicación.</p></section>
 
-<!-- INICIO -->
-
-<section class="inicio" id="inicio">
-    <div class="etiqueta">ESTUDIO INDEPENDIENTE</div>
-
-    <h1>THE INTERCONTINENTAL ADVENTURE</h1>
-
-    <p>
-        Historias, mundos y experiencias creadas para explorar lo desconocido.
-        Cada proyecto es una nueva aventura.
-    </p>
-
-    <a href="#juegos" class="boton">EXPLORAR PROYECTOS</a>
+<!-- ARCHIVO 001: EL DESAFIO ES EL UNICO ACCESO A LA OST -->
+<section class="archivo-001" id="archivo-001"><div class="terminal">
+<p class="terminal-status">SISTEMA ARCHIVO // CONEXIÓN ESTABLECIDA</p><h2>ARCHIVO 001</h2><h3>TERMINAL ABANDONADA</h3><div class="terminal-line"></div>
+<p class="terminal-message">Bienvenido al sistema de archivos.<br>La banda sonora está restringida.<br>Para recuperar el archivo, complete los tres desafíos.</p>
+<p class="terminal-warning">NO SE EMITIRÁ NINGÚN CÓDIGO DE ACCESO.</p>
+<button id="iniciar-minijuego">INICIAR DESAFÍO</button>
+<div id="zona-minijuego" hidden></div>
+<div id="reproductor-ost" hidden><div class="terminal-line"></div><p class="terminal-status">AUTORIZACIÓN LOCAL CONFIRMADA</p><h3>ARCHIVO DE AUDIO DESBLOQUEADO</h3><p>THE INTERCONTINENTAL ADVENTURE<br>ORIGINAL SOUNDTRACK</p><audio controls><source src="ost.mp3" type="audio/mpeg">Tu navegador no puede reproducir este audio.</audio></div>
+</div></section>
+    <section class="desarrolladores" id="desarrolladores"><div class="etiqueta">ACCESO RESTRINGIDO</div><h2>Panel de desarrolladores</h2>
+<div class="login-caja" id="login"><h3>INICIAR SESIÓN</h3><p>Este apartado está destinado al equipo de desarrollo.</p><div class="password-contenedor">
+<input type="password" id="contrasena" placeholder="Ingresar contraseña" autocomplete="current-password"><button type="button" id="ver-clave" onclick="mostrarContrasena()">VER</button></div>
+<button type="button" onclick="iniciarSesion()">ENTRAR</button><p id="error-login"></p></div>
+<div id="panel"><div class="panel-cabecera"><div><h3>ÁREA DE DESARROLLO</h3><p>Seguimiento de tareas del proyecto.</p></div><button class="boton-salir" onclick="cerrarSesion()">CERRAR SESIÓN</button></div>
+<h3>PROGRESO GENERAL</h3><div class="progreso-general"><div id="barra-general"></div></div><p id="porcentaje-general">0% COMPLETADO</p><div id="lista-categorias"></div></div>
 </section>
-
-<!-- PROYECTOS -->
-
-<section id="juegos">
-    <div class="etiqueta">NUESTROS PROYECTOS</div>
-    <h2>Juegos y producciones</h2>
-
-    <div class="grid">
-
-        <article class="tarjeta">
-            <h3>THE DOOR OF MISTERY</h3>
-            <p>
-                Un proyecto de terror ambientado en un laboratorio marcado
-                por un acontecimiento que cambió todo. Hay secretos que
-                deberían permanecer ocultos.
-            </p>
-            <span class="estado">EN DESARROLLO</span>
-        </article>
-
-        <article class="tarjeta">
-            <h3>UMBRAL 0</h3>
-            <p>
-                La Ciudad Sellada. Una producción cinematográfica que
-                explora un lugar donde el pasado todavía deja sus huellas.
-            </p>
-            <span class="estado">EN DESARROLLO</span>
-        </article>
-
-        <article class="tarjeta">
-            <h3>PRÓXIMOS PROYECTOS</h3>
-            <p>
-                Nuevas ideas y experiencias se encuentran en distintas
-                etapas de planificación.
-            </p>
-            <span class="estado">MÁS INFORMACIÓN PRÓXIMAMENTE</span>
-        </article>
-
-    </div>
-</section>
-
-<!-- TIENDA -->
-
-<section class="tienda" id="tienda">
-    <div class="etiqueta">TIENDA OFICIAL</div>
-    <h2>Próximamente</h2>
-
-    <div class="tienda-caja">
-        <h3>TIENDA NO DISPONIBLE</h3>
-
-        <p>
-            La tienda oficial todavía se encuentra en preparación.
-            Estamos trabajando para ofrecer novedades en el futuro.
-        </p>
-
-        <div class="no-disponible">COMING SOON</div>
-    </div>
-</section>
-
-<!-- NOTICIAS -->
-
-<section id="noticias">
-    <div class="etiqueta">ACTUALIZACIONES</div>
-    <h2>Noticias</h2>
-
-    <div class="noticia">
-        <small>ACTUALIZACIÓN</small>
-        <h3>La página oficial está en construcción</h3>
-        <p>
-            Estamos preparando este espacio para compartir información
-            sobre nuestros proyectos y sus avances.
-        </p>
-    </div>
-
-    <div class="noticia">
-        <small>PRÓXIMAMENTE</small>
-        <h3>Nuevas novedades</h3>
-        <p>
-            Más información sobre los proyectos será publicada
-            a medida que avance su desarrollo.
-        </p>
-    </div>
-</section>
-
-<!-- MULTIMEDIA -->
-
-<section id="multimedia">
-    <div class="etiqueta">CONTENIDO OFICIAL</div>
-    <h2>Multimedia</h2>
-
-    <div class="grid">
-
-        <article class="tarjeta">
-            <h3>TRÁILERS</h3>
-            <p>Próximamente se publicarán los avances oficiales.</p>
-        </article>
-
-        <article class="tarjeta">
-            <h3>IMÁGENES</h3>
-            <p>Material visual de nuestros proyectos.</p>
-        </article>
-
-        <article class="tarjeta">
-            <h3>DETRÁS DE ESCENA</h3>
-            <p>Detalles del proceso creativo y de desarrollo.</p>
-        </article>
-
-        <article class="tarjeta">
-            <h3>ARCHIVO DE AUDIO</h3>
-            <p>
-                Un archivo restringido contiene material sonoro
-                de THE INTERCONTINENTAL ADVENTURE.
-            </p>
-            <a href="#archivo-001" class="boton">
-                ABRIR ARCHIVO 001
-            </a>
-        </article>
-
-    </div>
-</section>
-
-<!-- NOSOTROS -->
-
-<section id="nosotros">
-    <div class="etiqueta">QUIÉNES SOMOS</div>
-    <h2>Sobre nosotros</h2>
-
-    <p>
-        THE INTERCONTINENTAL ADVENTURE es un proyecto independiente
-        dedicado a crear videojuegos, historias y producciones originales.
-    </p>
-
-    <p>
-        Nuestro objetivo es construir mundos propios, desarrollar
-        experiencias diferentes y compartir cada etapa del proceso
-        creativo con nuestra comunidad.
-    </p>
-</section>
-
-<!-- CUENTA REGRESIVA -->
-
-<section class="contador" id="lanzamiento">
-    <div class="etiqueta">MARCA LA FECHA</div>
-    <h2>Cuenta regresiva</h2>
-
-    <p>Próximo lanzamiento: 20 de noviembre de 2027.</p>
-
-    <div class="contador-grid">
-
-        <div class="contador-numero">
-            <strong id="dias">000</strong>
-            <span>DÍAS</span>
-        </div>
-
-        <div class="contador-numero">
-            <strong id="horas">00</strong>
-            <span>HORAS</span>
-        </div>
-
-        <div class="contador-numero">
-            <strong id="minutos">00</strong>
-            <span>MINUTOS</span>
-        </div>
-
-        <div class="contador-numero">
-            <strong id="segundos">00</strong>
-            <span>SEGUNDOS</span>
-        </div>
-
-    </div>
-
-    <p id="mensaje-contador">EL TIEMPO SIGUE AVANZANDO...</p>
-</section>
-
-<!-- CONTACTO -->
-
-<section class="contacto" id="contacto">
-    <div class="etiqueta">MANTENTE INFORMADO</div>
-    <h2>Contacto</h2>
-
-    <p>
-        Próximamente encontrarás aquí nuestros canales oficiales
-        de comunicación.
-    </p>
-</section>
-
-<!-- ARCHIVO 001: TERMINAL -->
-
-<section class="archivo-001" id="archivo-001">
-    <div class="terminal">
-
-        <p class="terminal-status">
-            SISTEMA ARCHIVO // CONEXIÓN ESTABLECIDA
-        </p>
-
-        <h2>ARCHIVO 001</h2>
-        <h3>TERMINAL ABANDONADA</h3>
-
-        <div class="terminal-line"></div>
-
-        <p class="terminal-message">
-            Bienvenido al sistema de archivos.
-            <br>
-            El acceso a la banda sonora está restringido.
-        </p>
-
-        <p class="terminal-warning">
-            SE REQUIERE AUTORIZACIÓN
-        </p>
-
-        <button id="iniciar-minijuego">
-            INICIAR DESAFÍO
-        </button>
-
-        <div id="zona-minijuego" hidden></div>
-
-    </div>
-</section>
-
-<!-- ACCESO A LA OST -->
-
-<section class="archivo-001" id="acceso-ost">
-    <div class="terminal">
-
-        <p class="terminal-status">
-            SISTEMA DE AUDIO // ARCHIVO RESTRINGIDO
-        </p>
-
-        <h2>ARCHIVO DE AUDIO</h2>
-
-        <p>INTRODUZCA EL CÓDIGO DE AUTORIZACIÓN</p>
-
-        <input
-            type="text"
-            id="codigo-ost"
-            placeholder="TIA-OST-XXXX"
-        >
-
-        <button id="validar-ost">
-            ACCEDER
-        </button>
-
-        <p id="mensaje-ost" class="mensaje-terminal"></p>
-
-        <div id="reproductor-ost" hidden>
-
-            <div class="terminal-line"></div>
-
-            <h3>ARCHIVO DESBLOQUEADO</h3>
-
-            <p>
-                THE INTERCONTINENTAL ADVENTURE
-                <br>
-                ORIGINAL SOUNDTRACK
-            </p>
-
-            <audio controls>
-                <source src="ost.mp3" type="audio/mpeg">
-                Tu navegador no puede reproducir este audio.
-            </audio>
-
-        </div>
-
-    </div>
-</section>
-
-<!-- DESARROLLADORES -->
-
-<section class="desarrolladores" id="desarrolladores">
-
-    <div class="etiqueta">ACCESO RESTRINGIDO</div>
-    <h2>Panel de desarrolladores</h2>
-
-    <div class="login-caja" id="login">
-
-        <h3>INICIAR SESIÓN</h3>
-
-        <p>Este apartado está destinado al equipo de desarrollo.</p>
-
-        <div class="password-contenedor">
-
-            <input
-                type="password"
-                id="contrasena"
-                placeholder="Ingresar contraseña"
-                autocomplete="current-password"
-            >
-
-            <button
-                type="button"
-                id="ver-clave"
-                onclick="mostrarContrasena()"
-            >VER</button>
-
-        </div>
-
-        <button type="button" onclick="iniciarSesion()">
-            ENTRAR
-        </button>
-
-        <p id="error-login"></p>
-
-    </div>
-
-    <div id="panel">
-
-        <div class="panel-cabecera">
-
-            <div>
-                <h3>ÁREA DE DESARROLLO</h3>
-                <p>Seguimiento de tareas del proyecto.</p>
-            </div>
-
-            <button class="boton-salir" onclick="cerrarSesion()">
-                CERRAR SESIÓN
-            </button>
-
-        </div>
-
-        <h3>PROGRESO GENERAL</h3>
-
-        <div class="progreso-general">
-            <div id="barra-general"></div>
-        </div>
-
-        <p id="porcentaje-general">0% COMPLETADO</p>
-
-        <div id="lista-categorias"></div>
-
-    </div>
-
-</section>
-
 </main>
-
-<footer>
-    <p>THE INTERCONTINENTAL ADVENTURE</p>
-    <p>© 2026 — TODOS LOS DERECHOS RESERVADOS</p>
-</footer>
-
+<footer><p>THE INTERCONTINENTAL ADVENTURE</p><p>© 2026 — TODOS LOS DERECHOS RESERVADOS</p></footer>
 
 <script>
-
-/* =================================
-   CONTADOR DE LANZAMIENTO
-================================= */
-
-const FECHA_LANZAMIENTO =
-    new Date("2027-11-20T00:00:00-03:00").getTime();
-
-function actualizarContador() {
-
-    const ahora = new Date().getTime();
-    const diferencia = FECHA_LANZAMIENTO - ahora;
-
-    if (diferencia <= 0) {
-
-        document.getElementById("dias").textContent = "000";
-        document.getElementById("horas").textContent = "00";
-        document.getElementById("minutos").textContent = "00";
-        document.getElementById("segundos").textContent = "00";
-
-        document.getElementById("mensaje-contador").textContent =
-            "¡HA LLEGADO EL DÍA!";
-
-        return;
-    }
-
-    const dias = Math.floor(
-        diferencia / (1000 * 60 * 60 * 24)
-    );
-
-    const horas = Math.floor(
-        (diferencia / (1000 * 60 * 60)) % 24
-    );
-
-    const minutos = Math.floor(
-        (diferencia / (1000 * 60)) % 60
-    );
-
-    const segundos = Math.floor(
-        (diferencia / 1000) % 60
-    );
-
-    document.getElementById("dias").textContent =
-        String(dias).padStart(3, "0");
-
-    document.getElementById("horas").textContent =
-        String(horas).padStart(2, "0");
-
-    document.getElementById("minutos").textContent =
-        String(minutos).padStart(2, "0");
-
-    document.getElementById("segundos").textContent =
-        String(segundos).padStart(2, "0");
+/* CONTADOR */
+const FECHA_LANZAMIENTO=new Date("2027-11-20T00:00:00-03:00").getTime();
+function actualizarContador(){
+ const diferencia=FECHA_LANZAMIENTO-Date.now();
+ if(diferencia<=0){
+ document.getElementById("dias").textContent="000";
+ document.getElementById("horas").textContent="00";
+ document.getElementById("minutos").textContent="00";
+ document.getElementById("segundos").textContent="00";
+ document.getElementById("mensaje-contador").textContent="¡HA LLEGADO EL DÍA!";
+ return;
 }
-
-actualizarContador();
-setInterval(actualizarContador, 1000);
-
-
-/* =================================
-   ACCESO DE DESARROLLADORES
-================================= */
-
-// Reemplazá este texto por tu contraseña actual.
-// No compartas tu contraseña en el chat.
-
-const CONTRASENA = "Adventure2027";
-
-function mostrarContrasena() {
-
-    const campo = document.getElementById("contrasena");
-    const boton = document.getElementById("ver-clave");
-
-    if (campo.type === "password") {
-
-        campo.type = "text";
-        boton.textContent = "OCULTAR";
-
-    } else {
-
-        campo.type = "password";
-        boton.textContent = "VER";
-
-    }
+ document.getElementById("dias").textContent=String(Math.floor(diferencia/86400000)).padStart(3,"0");
+ document.getElementById("horas").textContent=String(Math.floor(diferencia/3600000)%24).padStart(2,"0");
+ document.getElementById("minutos").textContent=String(Math.floor(diferencia/60000)%60).padStart(2,"0");
+ document.getElementById("segundos").textContent=String(Math.floor(diferencia/1000)%60).padStart(2,"0");
 }
+actualizarContador();setInterval(actualizarContador,1000);
 
-function iniciarSesion() {
-
-    const clave = document.getElementById("contrasena").value;
-    const error = document.getElementById("error-login");
-
-    if (
-        clave === CONTRASENA &&
-        CONTRASENA !== "Adventure2027"
-    ) {
-
-        sessionStorage.setItem("tia_sesion", "activa");
-
-        document.getElementById("login").style.display = "none";
-        document.getElementById("panel").style.display = "block";
-
-        error.textContent = "";
-
-         cargarTareas();
-    } else {
-        error.textContent = "CONTRASEÑA INCORRECTA.";
-    }
-}
-
-function cerrarSesion() {
-    sessionStorage.removeItem("tia_sesion");
-    document.getElementById("panel").style.display = "none";
-    document.getElementById("login").style.display = "block";
-    document.getElementById("contrasena").value = "";
-    document.getElementById("ver-clave").textContent = "VER";
-    document.getElementById("contrasena").type = "password";
-    document.getElementById("error-login").textContent = "";
-}
-
-function comprobarSesion() {
-    if (sessionStorage.getItem("tia_sesion") === "activa") {
-        document.getElementById("login").style.display = "none";
-        document.getElementById("panel").style.display = "block";
-        cargarTareas();
-    }
-}
+/* CONTRASEÑA DE DESARROLLADORES */
+const CONTRASENA="Adventure0";
+function mostrarContrasena(){const campo=document.getElementById("contrasena"),boton=document.getElementById("ver-clave");if(campo.type==="password"){campo.type="text";boton.textContent="OCULTAR";}else{campo.type="password";boton.textContent="VER";}}
+function iniciarSesion(){const clave=document.getElementById("contrasena").value,error=document.getElementById("error-login");if(clave===CONTRASENA&&CONTRASENA!=="PONER_TU_CLAVE_ACTUAL"){sessionStorage.setItem("tia_sesion","activa");document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";error.textContent="";cargarTareas();}else{error.textContent="CONTRASEÑA INCORRECTA.";}}
+function cerrarSesion(){sessionStorage.removeItem("tia_sesion");document.getElementById("panel").style.display="none";document.getElementById("login").style.display="block";document.getElementById("contrasena").value="";document.getElementById("ver-clave").textContent="VER";document.getElementById("contrasena").type="password";document.getElementById("error-login").textContent="";}
+function comprobarSesion(){if(sessionStorage.getItem("tia_sesion")==="activa"){document.getElementById("login").style.display="none";document.getElementById("panel").style.display="block";cargarTareas();}}
 
 /* CATEGORÍAS Y TAREAS */
-const categorias = [
-    {
-        nombre: "ARTE Y DISEÑO",
-        tareas: [
-            "Terminar sprites de la barra de vida.",
-            "Terminar sprites de la barra de cordura.",
-            "Diseñar iconos de inventario.",
-            "Diseñar iconos de objetos.",
-            "Terminar animaciones del personaje.",
-            "Diseñar cartel de la tienda.",
-            "Diseñar iconos de vehículos.",
-            "Revisar el estilo visual general.",
-            "Crear elementos visuales para el menú.",
-            "Revisar las paletas de colores."
-        ]
-    },
-    {
-        nombre: "PROGRAMACIÓN",
-        tareas: [
-            "Revisar el movimiento del jugador.",
-            "Terminar el sistema de inventario.",
-            "Programar el sistema de monedas y fragmentos.",
-            "Terminar la tienda del juego.",
-            "Programar el sistema de salud.",
-            "Programar el sistema de cordura.",
-            "Terminar el sistema de guardado.",
-            "Programar el menú de pausa.",
-            "Revisar errores de los scripts.",
-            "Optimizar el funcionamiento general."
-        ]
-    },
-    {
-        nombre: "MAPAS Y ESCENARIOS",
-        tareas: [
-            "Terminar el diseño del laboratorio.",
-            "Crear nuevas habitaciones.",
-            "Diseñar zonas de exploración.",
-            "Agregar elementos interactivos.",
-            "Crear zonas secretas.",
-            "Revisar las colisiones.",
-            "Agregar puntos de aparición.",
-            "Mejorar la iluminación de escenarios."
-        ]
-    },
-    {
-        nombre: "PERSONAJES Y ENTIDADES",
-        tareas: [
-            "Terminar el diseño del explorador.",
-            "Revisar las animaciones del explorador.",
-            "Diseñar nuevas entidades.",
-            "Programar el comportamiento de las entidades.",
-            "Crear animaciones de movimiento.",
-            "Crear animaciones de aparición.",
-            "Revisar las colisiones de personajes."
-        ]
-    },
-    {
-        nombre: "SONIDO Y MÚSICA",
-        tareas: [
-            "Agregar sonidos ambientales.",
-            "Crear sonidos de puertas.",
-            "Agregar sonidos de interacción.",
-            "Preparar música de exploración.",
-            "Preparar sonidos de tensión.",
-            "Revisar los niveles de volumen."
-        ]
-    },
-    {
-        nombre: "HISTORIA Y NARRATIVA",
-        tareas: [
-            "Revisar la historia principal.",
-            "Terminar los diálogos.",
-            "Agregar documentos y notas.",
-            "Diseñar secretos narrativos.",
-            "Revisar la historia de John Bartel.",
-            "Preparar el final del juego.",
-            "Revisar la coherencia de la historia."
-        ]
-    },
-    {
-        nombre: "INTERFAZ Y MENÚS",
-        tareas: [
-            "Terminar el menú principal.",
-            "Terminar el menú de opciones.",
-            "Revisar el inventario visual.",
-            "Terminar la interfaz de la tienda.",
-            "Revisar los botones de interacción.",
-            "Terminar la pantalla de pausa.",
-            "Revisar la interfaz de salud.",
-            "Revisar la interfaz de cordura."
-        ]
-    },
-    {
-        nombre: "VEHÍCULOS Y TRANSPORTE",
-        tareas: [
-            "Crear el sistema de aparición de vehículos.",
-            "Programar el automóvil.",
-            "Programar la motocicleta.",
-            "Crear el sistema para entrar y salir.",
-            "Revisar el movimiento del automóvil.",
-            "Revisar el movimiento de la motocicleta.",
-            "Probar los vehículos en los escenarios."
-        ]
-    },
-    {
-        nombre: "IDIOMAS Y ACCESIBILIDAD",
-        tareas: [
-            "Revisar la traducción al español.",
-            "Revisar la traducción al inglés.",
-            "Traducir los diálogos.",
-            "Traducir los menús.",
-            "Revisar los textos de los objetos.",
-            "Probar el selector de idioma."
-        ]
-    },
-    {
-        nombre: "PRUEBAS Y OPTIMIZACIÓN",
-        tareas: [
-            "Probar el juego completo.",
-            "Detectar errores de programación.",
-            "Revisar las colisiones.",
-            "Probar el sistema de guardado.",
-            "Revisar el rendimiento.",
-            "Corregir errores visuales.",
-            "Realizar pruebas de jugabilidad.",
-            "Revisar la versión beta."
-        ]
-    },
-    {
-        nombre: "PUBLICIDAD Y LANZAMIENTO",
-        tareas: [
-            "Preparar el tráiler oficial.",
-            "Preparar imágenes promocionales.",
-            "Actualizar la página web.",
-            "Preparar publicaciones oficiales.",
-            "Preparar el anuncio de lanzamiento.",
-            "Revisar la fecha de lanzamiento.",
-            "Preparar el material de presentación."
-        ]
-    }
+const categorias=[
+{nombre:"ARTE Y DISEÑO",tareas:["Terminar sprites de la barra de vida.","Terminar sprites de la barra de cordura.","Diseñar iconos de inventario.","Diseñar iconos de objetos.","Terminar animaciones del personaje.","Diseñar cartel de la tienda.","Diseñar iconos de vehículos.","Revisar el estilo visual general.","Crear elementos visuales para el menú.","Revisar las paletas de colores."]},
+{nombre:"PROGRAMACIÓN",tareas:["Revisar el movimiento del jugador.","Terminar el sistema de inventario.","Programar el sistema de monedas y fragmentos.","Terminar la tienda del juego.","Programar el sistema de salud.","Programar el sistema de cordura.","Terminar el sistema de guardado.","Programar el menú de pausa.","Revisar errores de los scripts.","Optimizar el funcionamiento general."]},
+{nombre:"MAPAS Y ESCENARIOS",tareas:["Terminar el diseño del laboratorio.","Crear nuevas habitaciones.","Diseñar zonas de exploración.","Agregar elementos interactivos.","Crear zonas secretas.","Revisar las colisiones.","Agregar puntos de aparición.","Mejorar la iluminación de escenarios."]},
+{nombre:"PERSONAJES Y ENTIDADES",tareas:["Terminar el diseño del explorador.","Revisar las animaciones del explorador.","Diseñar nuevas entidades.","Programar el comportamiento de las entidades.","Crear animaciones de movimiento.","Crear animaciones de aparición.","Revisar las colisiones de personajes."]},
+{nombre:"SONIDO Y MÚSICA",tareas:["Agregar sonidos ambientales.","Crear sonidos de puertas.","Agregar sonidos de interacción.","Preparar música de exploración.","Preparar sonidos de tensión.","Revisar los niveles de volumen."]},
+{nombre:"HISTORIA Y NARRATIVA",tareas:["Revisar la historia principal.","Terminar los diálogos.","Agregar documentos y notas.","Diseñar secretos narrativos.","Revisar la historia de John Bartel.","Preparar el final del juego.","Revisar la coherencia de la historia."]},
+{nombre:"INTERFAZ Y MENÚS",tareas:["Terminar el menú principal.","Terminar el menú de opciones.","Revisar el inventario visual.","Terminar la interfaz de la tienda.","Revisar los botones de interacción.","Terminar la pantalla de pausa.","Revisar la interfaz de salud.","Revisar la interfaz de cordura."]},
+{nombre:"VEHÍCULOS Y TRANSPORTE",tareas:["Crear el sistema de aparición de vehículos.","Programar el automóvil.","Programar la motocicleta.","Crear el sistema para entrar y salir.","Revisar el movimiento del automóvil.","Revisar el movimiento de la motocicleta.","Probar los vehículos en los escenarios."]},
+{nombre:"IDIOMAS Y ACCESIBILIDAD",tareas:["Revisar la traducción al español.","Revisar la traducción al inglés.","Traducir los diálogos.","Traducir los menús.","Revisar los textos de los objetos.","Probar el selector de idioma."]},
+{nombre:"PRUEBAS Y OPTIMIZACIÓN",tareas:["Probar el juego completo.","Detectar errores de programación.","Revisar las colisiones.","Probar el sistema de guardado.","Revisar el rendimiento.","Corregir errores visuales.","Realizar pruebas de jugabilidad.","Revisar la versión beta."]},
+{nombre:"PUBLICIDAD Y LANZAMIENTO",tareas:["Preparar el tráiler oficial.","Preparar imágenes promocionales.","Actualizar la página web.","Preparar publicaciones oficiales.","Preparar el anuncio de lanzamiento.","Revisar la fecha de lanzamiento.","Preparar el material de presentación."]}
 ];
-    function cargarTareas() {
-    const contenedor = document.getElementById("lista-categorias");
-    contenedor.innerHTML = "";
-
-    categorias.forEach(function(categoria, indiceCategoria) {
-        const caja = document.createElement("div");
-        caja.className = "categoria";
-
-        const titulo = document.createElement("h3");
-        titulo.textContent = categoria.nombre;
-        caja.appendChild(titulo);
-
-        const progreso = document.createElement("div");
-        progreso.className = "progreso-categoria";
-
-        const barra = document.createElement("div");
-        barra.id = "barra-" + indiceCategoria;
-        progreso.appendChild(barra);
-        caja.appendChild(progreso);
-
-        const textoProgreso = document.createElement("p");
-        textoProgreso.id = "texto-" + indiceCategoria;
-        caja.appendChild(textoProgreso);
-
-        categoria.tareas.forEach(function(tarea, indiceTarea) {
-            const etiqueta = document.createElement("label");
-            etiqueta.className = "tarea";
-
-            const casilla = document.createElement("input");
-            casilla.type = "checkbox";
-
-            const clave = "tia_" + indiceCategoria + "_" + indiceTarea;
-            casilla.checked = localStorage.getItem(clave) === "true";
-
-            const texto = document.createElement("span");
-            texto.textContent = tarea;
-
-            if (casilla.checked) etiqueta.classList.add("completada");
-
-            casilla.addEventListener("change", function() {
-                localStorage.setItem(clave, casilla.checked);
-                etiqueta.classList.toggle("completada", casilla.checked);
-                actualizarProgreso();
-            });
-
-            etiqueta.appendChild(casilla);
-            etiqueta.appendChild(texto);
-            caja.appendChild(etiqueta);
-        });
-
-        contenedor.appendChild(caja);
-    });
-
-    actualizarProgreso();
+function cargarTareas(){
+ const contenedor=document.getElementById("lista-categorias");contenedor.innerHTML="";
+ categorias.forEach((categoria,ic)=>{
+  const caja=document.createElement("div");caja.className="categoria";
+  const titulo=document.createElement("h3");titulo.textContent=categoria.nombre;caja.appendChild(titulo);
+  const progreso=document.createElement("div");progreso.className="progreso-categoria";
+  const barra=document.createElement("div");barra.id="barra-"+ic;progreso.appendChild(barra);caja.appendChild(progreso);
+  const textoProgreso=document.createElement("p");textoProgreso.id="texto-"+ic;caja.appendChild(textoProgreso);
+  categoria.tareas.forEach((tarea,it)=>{
+   const etiqueta=document.createElement("label");etiqueta.className="tarea";
+   const casilla=document.createElement("input");casilla.type="checkbox";const clave="tia_"+ic+"_"+it;casilla.checked=localStorage.getItem(clave)==="true";
+   const texto=document.createElement("span");texto.textContent=tarea;if(casilla.checked)etiqueta.classList.add("completada");
+   casilla.addEventListener("change",()=>{localStorage.setItem(clave,casilla.checked);etiqueta.classList.toggle("completada",casilla.checked);actualizarProgreso();});
+   etiqueta.appendChild(casilla);etiqueta.appendChild(texto);caja.appendChild(etiqueta);
+  });contenedor.appendChild(caja);
+ });actualizarProgreso();
 }
-
-function actualizarProgreso() {
-    let totalTareas = 0;
-    let tareasCompletadas = 0;
-
-    categorias.forEach(function(categoria, indiceCategoria) {
-        const totalCategoria = categoria.tareas.length;
-        let completadasCategoria = 0;
-
-        categoria.tareas.forEach(function(tarea, indiceTarea) {
-            const clave = "tia_" + indiceCategoria + "_" + indiceTarea;
-            if (localStorage.getItem(clave) === "true") {
-                completadasCategoria++;
-                tareasCompletadas++;
-            }
-            totalTareas++;
-        });
-
-        const porcentajeCategoria = totalCategoria === 0 ? 0 :
-            Math.round(completadasCategoria / totalCategoria * 100);
-
-        const barra = document.getElementById("barra-" + indiceCategoria);
-        const texto = document.getElementById("texto-" + indiceCategoria);
-
-        if (barra) barra.style.width = porcentajeCategoria + "%";
-        if (texto) {
-            texto.textContent = completadasCategoria + " de " +
-                totalCategoria + " tareas completadas";
-        }
-    });
-
-    const porcentajeGeneral = totalTareas === 0 ? 0 :
-        Math.round(tareasCompletadas / totalTareas * 100);
-
-    document.getElementById("barra-general").style.width = porcentajeGeneral + "%";
-    document.getElementById("porcentaje-general").textContent =
-        porcentajeGeneral + "% COMPLETADO";
+function actualizarProgreso(){
+ let total=0,hechas=0;
+ categorias.forEach((categoria,ic)=>{let completas=0;categoria.tareas.forEach((tarea,it)=>{total++;if(localStorage.getItem("tia_"+ic+"_"+it)==="true"){completas++;hechas++;}});
+ const porcentaje=categoria.tareas.length?Math.round(completas/categoria.tareas.length*100):0;
+ const barra=document.getElementById("barra-"+ic),texto=document.getElementById("texto-"+ic);if(barra)barra.style.width=porcentaje+"%";if(texto)texto.textContent=completas+" de "+categoria.tareas.length+" tareas completadas";});
+ const porcentaje=total?Math.round(hechas/total*100):0;document.getElementById("barra-general").style.width=porcentaje+"%";document.getElementById("porcentaje-general").textContent=porcentaje+"% COMPLETADO";
 }
-
-/* ARCHIVO 001: TRES ACERTIJOS */
-const botonInicio = document.getElementById("iniciar-minijuego");
-const zona = document.getElementById("zona-minijuego");
-
-botonInicio.addEventListener("click", function() {
-    zona.hidden = false;
-    botonInicio.style.display = "none";
-    mostrarPrimerDesafio();
-});
-
-function mostrarPrimerDesafio() {
-    zona.innerHTML = `
-        <p>ARCHIVO 001 // DESAFÍO 01</p>
-        <p>No tengo boca, pero puedo responder. No tengo cuerpo, pero puedo repetir lo que escucho. ¿Qué soy?</p>
-        <input type="text" id="respuesta-1" placeholder="ESCRIBIR RESPUESTA">
-        <button id="comprobar-1">COMPROBAR</button>
-        <p id="resultado-1" class="mensaje-terminal"></p>
-    `;
-    document.getElementById("comprobar-1").addEventListener("click", comprobarPrimero);
-    }
-function comprobarPrimero() {
-    const respuesta = document.getElementById("respuesta-1").value.trim().toUpperCase();
-    if (respuesta === "ECO") {
-        mostrarSegundoDesafio();
-    } else {
-        document.getElementById("resultado-1").textContent =
-            "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
-    }
+    /* ARCHIVO 001: SIN CODIGO UNIVERSAL. EL DESAFIO DESBLOQUEA LA OST EN ESTE NAVEGADOR. */
+const botonInicio=document.getElementById("iniciar-minijuego"),zona=document.getElementById("zona-minijuego"),reproductor=document.getElementById("reproductor-ost");
+const CLAVE_DESAFIO="tia_archivo001_completado";
+function desbloquearArchivo(){
+ localStorage.setItem(CLAVE_DESAFIO,"true");
+ zona.hidden=false;
+ zona.innerHTML='<p class="desafio-progreso">ARCHIVO 003 // RECUPERACIÓN COMPLETA</p><h3>DESAFÍO SUPERADO</h3><p>TODOS LOS REGISTROS HAN SIDO RECUPERADOS.</p><p>LA TERMINAL HA RESTAURADO EL ARCHIVO DE AUDIO.</p>';
+ reproductor.hidden=false;botonInicio.style.display="none";
 }
-
-function mostrarSegundoDesafio() {
-    zona.innerHTML = `
-        <p>ARCHIVO 002 // DESAFÍO 02</p>
-        <p>Cuanto más me quitas, más grande me vuelvo. ¿Qué soy?</p>
-        <input type="text" id="respuesta-2" placeholder="ESCRIBIR RESPUESTA">
-        <button id="comprobar-2">COMPROBAR</button>
-        <p id="resultado-2" class="mensaje-terminal"></p>
-    `;
-    document.getElementById("comprobar-2").addEventListener("click", comprobarSegundo);
+function iniciarDesafio(){
+ if(localStorage.getItem(CLAVE_DESAFIO)==="true"){desbloquearArchivo();return;}
+ zona.hidden=false;botonInicio.style.display="none";mostrarPrimerDesafio();
 }
-
-function comprobarSegundo() {
-    const respuesta = document.getElementById("respuesta-2").value.trim().toUpperCase();
-    if (respuesta === "AGUJERO" || respuesta === "UN AGUJERO") {
-        mostrarTercerDesafio();
-    } else {
-        document.getElementById("resultado-2").textContent =
-            "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
-    }
+function mostrarPrimerDesafio(){
+ zona.innerHTML='<p class="desafio-progreso">ARCHIVO 001 // DESAFÍO 01 DE 03</p><p>No tengo boca, pero puedo responder. No tengo cuerpo, pero puedo repetir lo que escucho. ¿Qué soy?</p><input type="text" id="respuesta-1" placeholder="ESCRIBIR RESPUESTA" autocomplete="off"><button id="comprobar-1">COMPROBAR</button><p id="resultado-1" class="mensaje-terminal"></p>';
+ document.getElementById("comprobar-1").addEventListener("click",comprobarPrimero);
 }
-
-function mostrarTercerDesafio() {
-    zona.innerHTML = `
-        <p>ARCHIVO 003 // ÚLTIMO DESAFÍO</p>
-        <p>Tengo ciudades, pero no casas. Tengo caminos, pero no vehículos. Tengo ríos, pero no agua. ¿Qué soy?</p>
-        <input type="text" id="respuesta-3" placeholder="ESCRIBIR RESPUESTA">
-        <button id="comprobar-3">COMPROBAR</button>
-        <p id="resultado-3" class="mensaje-terminal"></p>
-    `;
-    document.getElementById("comprobar-3").addEventListener("click", comprobarTercero);
+function comprobarPrimero(){
+ const r=document.getElementById("respuesta-1").value.trim().toUpperCase();
+ if(r==="ECO"){mostrarSegundoDesafio();}else{document.getElementById("resultado-1").textContent="RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";}
 }
-
-function comprobarTercero() {
-    const respuesta = document.getElementById("respuesta-3").value.trim().toUpperCase();
-
-    if (respuesta === "MAPA" || respuesta === "UN MAPA") {
-        zona.innerHTML = `
-            <p>ARCHIVO 003 // COMPLETADO</p>
-            <h3>DESAFÍO SUPERADO</h3>
-            <p>TODOS LOS REGISTROS HAN SIDO RECUPERADOS.</p>
-            <div class="terminal-line"></div>
-            <p>RECOMPENSA DESBLOQUEADA</p>
-            <h2>TIA-OST-001</h2>
-            <p>CÓDIGO DE ACCESO A LA BANDA SONORA</p>
-            <button id="ir-a-ost">ABRIR ARCHIVO DE AUDIO</button>
-        `;
-
-        document.getElementById("ir-a-ost").addEventListener("click", function() {
-            document.getElementById("acceso-ost").scrollIntoView({ behavior: "smooth" });
-            document.getElementById("codigo-ost").value = "TIA-OST-001";
-        });
-    } else {
-        document.getElementById("resultado-3").textContent =
-            "RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";
-    }
+function mostrarSegundoDesafio(){
+ zona.innerHTML='<p class="desafio-progreso">ARCHIVO 002 // DESAFÍO 02 DE 03</p><p>Cuanto más me quitas, más grande me vuelvo. ¿Qué soy?</p><input type="text" id="respuesta-2" placeholder="ESCRIBIR RESPUESTA" autocomplete="off"><button id="comprobar-2">COMPROBAR</button><p id="resultado-2" class="mensaje-terminal"></p>';
+ document.getElementById("comprobar-2").addEventListener("click",comprobarSegundo);
 }
-
-/* VALIDACIÓN DEL CÓDIGO OST */
-document.getElementById("validar-ost").addEventListener("click", function() {
-    const codigo = document.getElementById("codigo-ost").value.trim().toUpperCase();
-    const mensaje = document.getElementById("mensaje-ost");
-    const reproductor = document.getElementById("reproductor-ost");
-
-    if (codigo === "TIA-OST-001") {
-        mensaje.textContent = "AUTORIZACIÓN ACEPTADA.";
-        mensaje.style.color = "#9dbb91";
-        reproductor.hidden = false;
-    } else {
-        mensaje.textContent = "CÓDIGO INCORRECTO.";
-        mensaje.style.color = "#b28c72";
-        reproductor.hidden = true;
-    }
-});
+function comprobarSegundo(){
+ const r=document.getElementById("respuesta-2").value.trim().toUpperCase();
+ if(r==="AGUJERO"||r==="UN AGUJERO"){mostrarTercerDesafio();}else{document.getElementById("resultado-2").textContent="RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";}
+}
+function mostrarTercerDesafio(){
+ zona.innerHTML='<p class="desafio-progreso">ARCHIVO 003 // DESAFÍO 03 DE 03</p><p>Tengo ciudades, pero no casas. Tengo caminos, pero no vehículos. Tengo ríos, pero no agua. ¿Qué soy?</p><input type="text" id="respuesta-3" placeholder="ESCRIBIR RESPUESTA" autocomplete="off"><button id="comprobar-3">COMPROBAR</button><p id="resultado-3" class="mensaje-terminal"></p>';
+ document.getElementById("comprobar-3").addEventListener("click",comprobarTercero);
+}
+function comprobarTercero(){
+ const r=document.getElementById("respuesta-3").value.trim().toUpperCase();
+ if(r==="MAPA"||r==="UN MAPA"){desbloquearArchivo();}else{document.getElementById("resultado-3").textContent="RESPUESTA INCORRECTA. INTENTE NUEVAMENTE.";}
+}
+botonInicio.addEventListener("click",iniciarDesafio);
+if(localStorage.getItem(CLAVE_DESAFIO)==="true"){desbloquearArchivo();}
 
 /* INICIAR */
 comprobarSesion();
