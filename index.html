@@ -139,6 +139,8 @@ p {
     margin-bottom: 18px;
 }
 
+/* INICIO */
+
 .inicio {
     position: relative;
     isolation: isolate;
@@ -271,6 +273,8 @@ p {
     box-shadow: 0 0 12px var(--rojo-claro);
 }
 
+/* PROYECTOS */
+
 #juegos {
     background: #0a0a0a;
 }
@@ -317,6 +321,8 @@ p {
     font-weight: bold;
 }
 
+/* TIENDA */
+
 .tienda,
 .contador,
 .desarrolladores {
@@ -351,6 +357,8 @@ p {
     margin-top: 15px;
 }
 
+/* NOTICIAS */
+
 .noticia {
     border-left: 2px solid var(--rojo);
     padding: 22px 25px;
@@ -363,6 +371,8 @@ p {
     letter-spacing: 1px;
 }
 
+/* NOSOTROS */
+
 #nosotros {
     max-width: 1200px;
     margin: auto;
@@ -372,6 +382,8 @@ p {
     max-width: 850px;
     line-height: 1.9;
 }
+
+/* CONTADOR */
 
 .contador {
     text-align: center;
@@ -408,9 +420,13 @@ p {
     color: var(--rojo-claro);
 }
 
+/* CONTACTO */
+
 .contacto {
     text-align: center;
 }
+
+/* FOOTER */
 
 footer {
     padding: 34px 15px;
@@ -1073,7 +1089,9 @@ const FECHA_LANZAMIENTO =
     new Date("2027-11-20T00:00:00-03:00").getTime();
 
 function actualizarContador() {
-    const diferencia = FECHA_LANZAMIENTO - Date.now();
+
+    const ahora = Date.now();
+    const diferencia = FECHA_LANZAMIENTO - ahora;
 
     if (diferencia <= 0) {
         document.getElementById("dias").textContent = "000";
@@ -1087,10 +1105,23 @@ function actualizarContador() {
         return;
     }
 
-    const dias = Math.floor(diferencia / 86400000);
-    const horas = Math.floor((diferencia / 3600000) % 24);
-    const minutos = Math.floor((diferencia / 60000) % 60);
-    const segundos = Math.floor((diferencia / 1000) % 60);
+    const dias = Math.floor(
+        diferencia / (1000 * 60 * 60 * 24)
+    );
+
+    const horas = Math.floor(
+        (diferencia % (1000 * 60 * 60 * 24)) /
+        (1000 * 60 * 60)
+    );
+
+    const minutos = Math.floor(
+        (diferencia % (1000 * 60 * 60)) /
+        (1000 * 60)
+    );
+
+    const segundos = Math.floor(
+        (diferencia % (1000 * 60)) / 1000
+    );
 
     document.getElementById("dias").textContent =
         String(dias).padStart(3, "0");
@@ -1113,10 +1144,12 @@ setInterval(actualizarContador, 1000);
    PANEL DE DESARROLLADORES
 ===================================== */
 
-// REEMPLAZAR POR TU CONTRASEÑA ELEGIDA.
-const CONTRASENA = "PONER_TU_CLAVE_ACTUAL";
+// CONTRASEÑA DEL PANEL
+
+const CONTRASENA = "TDOM_1963_CIUDAD_SELLADA_2025";
 
 function mostrarContrasena() {
+
     const campo = document.getElementById("contrasena");
     const boton = document.getElementById("ver-clave");
 
@@ -1130,13 +1163,12 @@ function mostrarContrasena() {
 }
 
 function iniciarSesion() {
+
     const clave = document.getElementById("contrasena").value;
     const error = document.getElementById("error-login");
 
-    if (
-        clave === CONTRASENA &&
-        CONTRASENA !== "TIA_1963_CIUDAD_SELLADA_2025"
-    ) {
+    if (clave === CONTRASENA) {
+
         sessionStorage.setItem("tia_sesion", "activa");
 
         document.getElementById("login").style.display = "none";
@@ -1144,12 +1176,15 @@ function iniciarSesion() {
 
         error.textContent = "";
         cargarTareas();
+
     } else {
+
         error.textContent = "CONTRASEÑA INCORRECTA.";
     }
 }
 
 function cerrarSesion() {
+
     sessionStorage.removeItem("tia_sesion");
 
     document.getElementById("panel").style.display = "none";
@@ -1162,9 +1197,12 @@ function cerrarSesion() {
 }
 
 function comprobarSesion() {
+
     if (sessionStorage.getItem("tia_sesion") === "activa") {
+
         document.getElementById("login").style.display = "none";
         document.getElementById("panel").style.display = "block";
+
         cargarTareas();
     }
 }
@@ -1330,7 +1368,9 @@ const categorias = [
 
 
 function cargarTareas() {
-    const contenedor = document.getElementById("lista-categorias");
+
+    const contenedor =
+        document.getElementById("lista-categorias");
 
     contenedor.innerHTML = "";
 
@@ -1369,7 +1409,8 @@ function cargarTareas() {
             const clave =
                 "tia_" + indiceCategoria + "_" + indiceTarea;
 
-            casilla.checked = localStorage.getItem(clave) === "true";
+            casilla.checked =
+                localStorage.getItem(clave) === "true";
 
             const texto = document.createElement("span");
             texto.textContent = tarea;
